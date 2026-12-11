@@ -26,17 +26,20 @@ Treść do wklejenia: `01-karmnik-dla-ptakow-drewniany.html` (ok. 1480 słów). 
 
 ## 3. Zdjęcia (wstawione w treść)
 
-Zdjęcia są już w kodzie artykułu (`<figure>` z opisem alt i podpisem). Wszystkie leżą w bibliotece mediów strony, nic nie trzeba wgrywać. Podpisy nie zawierają autora ani linków.
+Zdjęcia są już w kodzie artykułu (`<figure>` z opisem alt i podpisem). Wszystkie leżą w bibliotece mediów strony, nic nie trzeba wgrywać. Podpisy pod zdjęciami nie zawierają autora ani linków.
 
 | Miejsce w tekście | Plik w `wp-content/uploads/` | Pochodzenie |
 |---|---|---|
 | Po wstępie (to samo zdjęcie ustaw jako obrazek wyróżniający) | `2026/12/karmnik-dla-ptakow-z-galezi-brzozy.jpg` | własne, Fabryka Drewna |
+| „Karmnik a budka lęgowa”, pod tabelą | `2026/12/budki-legowe-w-lesie-na-drzewach-768x1024.jpg` | Aw58, CC BY-SA 4.0 |
+| „Karmniki i budki z naszej pracowni”, na końcu | `2026/12/kowalik-przy-budce-legowej.jpg` | hedera.baltica, CC BY-SA 2.0 |
 | „Czym karmić ptaki” | `2016/03/modraszka.jpg` | własne, Fijałkowo |
-| „Kalendarz”, pod tabelą | `2026/12/budka-legowa-mocowanie-na-pasach.jpg` | CC0 (domena publiczna), podpis autora nie jest wymagany |
+| „Kalendarz”, pod tabelą | `2026/12/budka-legowa-mocowanie-na-pasach.jpg` | CC0 (domena publiczna) |
+| „Z dziennika z Fijałkowa”, po akapicie o szpakach | `2026/12/szpak-karmi-mlode-w-budce-legowej.jpg` | hedera.baltica, CC BY-SA 2.0 |
 | „Z dziennika z Fijałkowa” | `2026/12/gniazdo-kosa-z-piskletami-fijalkowo.jpg` | własne, Fijałkowo |
 | „Z dziennika z Fijałkowa”, pod akapitem o mazurku | `2026/12/sojki-piskleta-gniazdo-fijalkowo.jpg` | własne, Fijałkowo |
 
-**Celowo pominięte:** zdjęcia szpaka, kowalika, muchołówki, budek w lesie i budki z blaszaną osłoną z Kącika Ornitologa. Są na licencji CC BY-SA, która wymaga podpisu z autorem i licencją, więc bez podpisu nie wolno ich użyć.
+**Podpis licencyjny:** zdjęcia na licencji CC BY-SA wymagają podania autora i licencji. Jest to jedna linijka na dole wpisu, pod źródłami (`<p class="zeszyt-zdjecia">`). Podpisy pod zdjęciami nie zawierają autora. Nie ma linków do Wikimedia Commons ani do stron autorów, są tylko odnośniki do treści licencji (rel="license nofollow"). **Nie usuwaj tej linijki**, dopóki te 3 zdjęcia są we wpisie.
 
 ## 4. Autor (E-E-A-T)
 
@@ -106,7 +109,7 @@ Trzy zdania w `/ornitolog/` do podmiany („północny” → „południowy”)
 - [ ] Tadeusz akceptuje podpis i treść (pkt 4)
 - [ ] Zmiany z pkt 7 na stronie głównej i w `/ornitolog/`
 - [ ] Ceny aktualne: karmnik z brzozy od 149 zł, domkowy od 219 zł, budka dla sikor od 99 zł
-- [ ] 5 zdjęć widocznych we wpisie, obrazek wyróżniający ustawiony (pkt 3)
+- [ ] 8 zdjęć widocznych we wpisie, linijka „Zdjęcia: …” na dole, obrazek wyróżniający ustawiony (pkt 3)
 - [ ] Yoast: fraza, tytuł SEO, meta opis (pkt 2)
 - [ ] FAQ jako blok Yoast albo JSON-LD (pkt 5)
 - [ ] Linki zwrotne z `/ornitolog/`, `/ptaki-lasow-i-ogrodow/` i strony głównej (pkt 6)
