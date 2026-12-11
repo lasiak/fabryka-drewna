@@ -8,9 +8,9 @@ Treść do wklejenia: `01-karmnik-dla-ptakow-drewniany.html` (ok. 1480 słów). 
 |---|---|
 | Tytuł wpisu (H1) | Karmnik dla ptaków drewniany czy budka lęgowa? Co wybrać i kiedy powiesić |
 | Adres (slug) | `karmnik-dla-ptakow-drewniany` → pełny adres `/poradnik/karmnik-dla-ptakow-drewniany/` |
-| Kategoria | Poradnik (główna kategoria bloga „Zeszyt Stolarza”) |
+| Kategoria | Ptaki w ogrodzie (`ptaki`) |
 | Autor | Tadeusz Lach (*osobne konto autora w WP z biogramem, patrz pkt 4*) |
-| Obrazek wyróżniający | zdjęcie karmnika z gałęzi brzozy z Waszej pracowni (patrz pkt 3) |
+| Obrazek wyróżniający | `karmnik-dla-ptakow-z-galezi-brzozy.jpg` z biblioteki mediów (patrz pkt 3) |
 | Zajawka (excerpt) | Karmnik to zimowa stołówka, budka to dom na wiosnę. Podpowiadamy, jaki drewniany karmnik wybrać, gdzie go postawić i czym karmić ptaki. Porady z ogrodu w Fijałkowie. |
 
 ## 2. Yoast SEO
@@ -24,18 +24,19 @@ Treść do wklejenia: `01-karmnik-dla-ptakow-drewniany.html` (ok. 1480 słów). 
 
 **Fraza główna pojawia się:** w tytule SEO, w adresie, w H1 (jako „Karmnik dla ptaków drewniany”) i w tekście (słowo „karmnik” ok. 40 razy, naturalnie, bez upychania).
 
-## 3. Zdjęcia (własne, z pracowni)
+## 3. Zdjęcia (wstawione w treść)
 
-Używamy wyłącznie zdjęć Tadeusza i Fabryki Drewna, które są już na stronie albo w archiwum. Nazwy plików i teksty alternatywne:
+Zdjęcia są już w kodzie artykułu (`<figure>` z opisem alt i podpisem). Wszystkie leżą w bibliotece mediów strony, nic nie trzeba wgrywać. Podpisy nie zawierają autora ani linków.
 
-| Miejsce w tekście | Nazwa pliku | Tekst alternatywny (alt) |
+| Miejsce w tekście | Plik w `wp-content/uploads/` | Pochodzenie |
 |---|---|---|
-| Obrazek wyróżniający / po pierwszym akapicie | `karmnik-dla-ptakow-drewniany-z-galezi-brzozy.jpg` | Drewniany karmnik dla ptaków z gałęzi brzozy z daszkiem z witek, zrobiony w pracowni w Fijałkowie |
-| Sekcja „Karmniki i budki z naszej pracowni” | `karmnik-domkowy-na-slupku.jpg` | Drewniany karmnik domkowy na słupku z daszkiem i podłogą z rantem |
-| Sekcja „Czym karmić ptaki” | `modraszka-przy-sloninie-fijalkowo.jpg` | Modraszka przy niesolonej słoninie w karmniku, zima w Fijałkowie |
-| Sekcja „Z dziennika z Fijałkowa” | `budka-legowa-dla-sikor-drewniana.jpg` | Drewniana budka lęgowa dla sikor z otwieraną ścianką, zawieszona na drzewie |
+| Po wstępie (to samo zdjęcie ustaw jako obrazek wyróżniający) | `2026/12/karmnik-dla-ptakow-z-galezi-brzozy.jpg` | własne, Fabryka Drewna |
+| „Czym karmić ptaki” | `2016/03/modraszka.jpg` | własne, Fijałkowo |
+| „Kalendarz”, pod tabelą | `2026/12/budka-legowa-mocowanie-na-pasach.jpg` | CC0 (domena publiczna), podpis autora nie jest wymagany |
+| „Z dziennika z Fijałkowa” | `2026/12/gniazdo-kosa-z-piskletami-fijalkowo.jpg` | własne, Fijałkowo |
+| „Z dziennika z Fijałkowa”, pod akapitem o mazurku | `2026/12/sojki-piskleta-gniazdo-fijalkowo.jpg` | własne, Fijałkowo |
 
-Jeśli nie macie zdjęcia karmnika domkowego na słupku, pomińcie ten wiersz. Nie wstawiajcie zdjęć ze stocków.
+**Celowo pominięte:** zdjęcia szpaka, kowalika, muchołówki, budek w lesie i budki z blaszaną osłoną z Kącika Ornitologa. Są na licencji CC BY-SA, która wymaga podpisu z autorem i licencją, więc bez podpisu nie wolno ich użyć.
 
 ## 4. Autor (E-E-A-T)
 
@@ -105,7 +106,7 @@ Trzy zdania w `/ornitolog/` do podmiany („północny” → „południowy”)
 - [ ] Tadeusz akceptuje podpis i treść (pkt 4)
 - [ ] Zmiany z pkt 7 na stronie głównej i w `/ornitolog/`
 - [ ] Ceny aktualne: karmnik z brzozy od 149 zł, domkowy od 219 zł, budka dla sikor od 99 zł
-- [ ] 2–4 własne zdjęcia z altami (pkt 3)
+- [ ] 5 zdjęć widocznych we wpisie, obrazek wyróżniający ustawiony (pkt 3)
 - [ ] Yoast: fraza, tytuł SEO, meta opis (pkt 2)
 - [ ] FAQ jako blok Yoast albo JSON-LD (pkt 5)
 - [ ] Linki zwrotne z `/ornitolog/`, `/ptaki-lasow-i-ogrodow/` i strony głównej (pkt 6)
