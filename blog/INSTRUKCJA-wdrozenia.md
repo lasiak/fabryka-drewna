@@ -58,7 +58,7 @@ Efekt: wpis ma adres `fabryka-drewna.pl/poradnik/karmnik-dla-ptakow-drewniany/`,
 3. Dodaj blok **„Własny HTML”**, wklej **całą** zawartość `poradnik-hub.html` → Opublikuj.
 4. Yoast SEO na tej stronie:
    - Tytuł SEO: `Zeszyt Stolarza: poradnik o drewnianych meblach ogrodowych` (58 znaków)
-   - Opis: `Ceny, wymiary i pielęgnacja drewnianych placów zabaw, huśtawek, stołów i obudów studni. Poradnik z pracowni Fabryka Drewna spod Przasnysza.` (141 znaków)
+   - Opis: `Ceny, wymiary i pielęgnacja drewnianych placów zabaw, huśtawek, stołów i obudów studni. Poradnik z pracowni Fabryka Drewna spod Przasnysza.` (139 znaków)
    - Fraza kluczowa: `poradnik meble ogrodowe drewniane`
 5. **Wygląd → Menu**: dodaj stronę „Zeszyt Stolarza” do głównego menu (np. przed „Kontakt”), etykieta: **Poradnik**.
 
