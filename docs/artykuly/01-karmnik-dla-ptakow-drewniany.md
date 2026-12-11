@@ -1,0 +1,102 @@
+# Karta publikacji nr 1: karmnik dla ptaków drewniany
+
+Treść do wklejenia: `01-karmnik-dla-ptakow-drewniany.html` (ok. 1480 słów). Blog: **Zeszyt Stolarza** (`/poradnik/`). Planowana publikacja: **15.12.2026**.
+
+## 1. Ustawienia wpisu w WordPressie
+
+| Pole | Wartość |
+|---|---|
+| Tytuł wpisu (H1) | Karmnik dla ptaków drewniany czy budka lęgowa? Co wybrać i kiedy powiesić |
+| Adres (slug) | `karmnik-dla-ptakow-drewniany` → pełny adres `/poradnik/karmnik-dla-ptakow-drewniany/` |
+| Kategoria | Poradnik (główna kategoria bloga „Zeszyt Stolarza”) |
+| Autor | Tadeusz Lach (*osobne konto autora w WP z biogramem, patrz pkt 4*) |
+| Obrazek wyróżniający | zdjęcie karmnika z gałęzi brzozy z Waszej pracowni (patrz pkt 3) |
+| Zajawka (excerpt) | Karmnik to zimowa stołówka, budka to dom na wiosnę. Podpowiadamy, jaki drewniany karmnik wybrać, gdzie go postawić i czym karmić ptaki. Porady z ogrodu w Fijałkowie. |
+
+## 2. Yoast SEO
+
+| Pole | Wartość | Długość |
+|---|---|---|
+| Fraza kluczowa | karmnik dla ptaków drewniany | |
+| Tytuł SEO | Karmnik dla ptaków drewniany: jaki wybrać i gdzie postawić | 58 znaków |
+| Meta opis | Drewniany karmnik z daszkiem czy budka lęgowa? Gdzie postawić karmnik, czym karmić ptaki zimą i czego nie dawać. Karmniki z pracowni od 149 zł. | 143 znaki |
+| Frazy poboczne (Yoast Premium lub do kontroli) | karmnik drewniany na słupku · karmnik dla ptaków stojący · budka lęgowa dla sikorek · czym karmić ptaki zimą · gdzie postawić karmnik |
+
+**Fraza główna pojawia się:** w tytule SEO, w adresie, w H1 (jako „Karmnik dla ptaków drewniany”) i w tekście (słowo „karmnik” ok. 40 razy, naturalnie, bez upychania).
+
+## 3. Zdjęcia (własne, z pracowni)
+
+Używamy wyłącznie zdjęć Tadeusza i Fabryki Drewna, które są już na stronie albo w archiwum. Nazwy plików i teksty alternatywne:
+
+| Miejsce w tekście | Nazwa pliku | Tekst alternatywny (alt) |
+|---|---|---|
+| Obrazek wyróżniający / po pierwszym akapicie | `karmnik-dla-ptakow-drewniany-z-galezi-brzozy.jpg` | Drewniany karmnik dla ptaków z gałęzi brzozy z daszkiem z witek, zrobiony w pracowni w Fijałkowie |
+| Sekcja „Karmniki i budki z naszej pracowni” | `karmnik-domkowy-na-slupku.jpg` | Drewniany karmnik domkowy na słupku z daszkiem i podłogą z rantem |
+| Sekcja „Czym karmić ptaki” | `modraszka-przy-sloninie-fijalkowo.jpg` | Modraszka przy niesolonej słoninie w karmniku, zima w Fijałkowie |
+| Sekcja „Z dziennika z Fijałkowa” | `budka-legowa-dla-sikor-drewniana.jpg` | Drewniana budka lęgowa dla sikor z otwieraną ścianką, zawieszona na drzewie |
+
+Jeśli nie macie zdjęcia karmnika domkowego na słupku, pomińcie ten wiersz. Nie wstawiajcie zdjęć ze stocków.
+
+## 4. Autor (E-E-A-T)
+
+Biogram do profilu autora w WordPressie (Użytkownicy → Tadeusz Lach → „Informacje biograficzne”). Treść wyłącznie z Kącika Ornitologa:
+
+> Tadeusz Lach, stolarz z Fabryki Drewna i obserwator ptaków. Urodził się w Rajczy w Beskidzie Żywieckim, od lat mieszka w Fijałkowie pod Przasnyszem. Od 2006 roku prowadzi dziennik ptaków na swojej działce: zapisał 70 gatunków i każdy lęg. Robi meble ogrodowe, budki lęgowe i karmniki.
+
+**Do potwierdzenia przed publikacją:** czy Tadeusz zgadza się podpisać artykuł. Tekst jest pisany w pierwszej osobie, z jego perspektywy. Jeśli nie, zmieńcie autora na „Zespół Fabryki Drewna” i formy „piszę”, „zapisałem” na „piszemy”, „zapisaliśmy”.
+
+## 5. Dane strukturalne
+
+- Typ `Article` i autora (`Person`) generuje Yoast automatycznie. Nie dodawajcie ich ręcznie, bo powstanie duplikat.
+- FAQ: najprościej przebudować sekcję „Najczęstsze pytania o karmniki” na **blok „FAQ” z Yoast** (wkleić 6 par pytanie–odpowiedź). Yoast sam doda `FAQPage`. Jeśli zostaje zwykły HTML, wklejcie poniższy kod w bloku „Własny HTML” na końcu wpisu:
+
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Kiedy wystawić karmnik dla ptaków?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Karmnik warto przygotować jesienią, a dokarmianie zacząć, gdy spadnie śnieg i chwyci mróz. Raz zaczęte dokarmianie prowadzimy regularnie, bo ptaki przyzwyczajają się do karmnika. Kończymy stopniowo na przedwiośniu, gdy zniknie śnieg."}},
+    {"@type": "Question", "name": "Na jakiej wysokości ustawić karmnik?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Około 1,5 m nad ziemią, stabilnie, poza zasięgiem kota i w pobliżu krzewów, w których ptaki schowają się przed krogulcem. Przy oknie karmnik stawiamy bardzo blisko szyby albo daleko od niej."}},
+    {"@type": "Question", "name": "Czy karmnik może stać obok budki lęgowej?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Lepiej nie. Przy karmniku jest tłoczno, a ptaki zakładające gniazdo potrzebują spokoju. Budki wieszamy z dala od karmnika, ścieżek i drzwi."}},
+    {"@type": "Question", "name": "Czy można karmić ptaki chlebem?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Nie. Chleb nie ma dla ptaków wartości odżywczej, zawiera sól i fermentuje w żołądku. Według OTOP chleb można podać tylko w sytuacji awaryjnej. Lepsze są nasiona słonecznika, mieszanki ziaren i niesolona słonina."}},
+    {"@type": "Question", "name": "Ile kosztuje drewniany karmnik z Fabryki Drewna?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Karmnik z gałęzi brzozy kosztuje od 149 zł, a karmnik domkowy na słupku od 219 zł. Budka lęgowa dla sikor kosztuje od 99 zł. Cenę budki dla szpaka, budki półotwartej i zestawów do ogrodu podajemy po rozmowie: 660 271 250."}},
+    {"@type": "Question", "name": "Czy dowozicie karmniki i budki?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Karmniki i budki można odebrać w pracowni w Fijałkowie pod Przasnyszem albo zamówić dowóz razem z innym zamówieniem, na przykład z meblami ogrodowymi."}}
+  ]
+}
+</script>
+```
+
+## 6. Linkowanie
+
+**Z artykułu (już w treści):** `/ornitolog/` (2×), `/ptaki-lasow-i-ogrodow/`, `/kontakt/`, telefon, WhatsApp.
+
+**Do artykułu (dodać po publikacji):**
+- `/ornitolog/`: w sekcji „Drewniane budki lęgowe i karmniki od Fabryki Drewna” zdanie z linkiem: „Jak wybrać karmnik i gdzie go postawić, piszemy w Zeszycie Stolarza”.
+- `/ptaki-lasow-i-ogrodow/`: w sekcji „Ustaw karmnik”.
+- Strona główna: w bloku „Drobna architektura ogrodowa z drewna”, przy „Karmniki z gałęzi”.
+- Gdy powstanie podstrona `/budki-legowe-i-karmniki/`, podmienić link w sekcji zakupowej artykułu z `/kontakt/` na nią.
+
+## 7. Niespójności na stronie, które warto poprawić przy okazji
+
+Artykuł opiera się na danych z `/ornitolog/`. Przy porównaniu podstron wyszły 3 rozbieżności. W artykule ich unikam, ale dobrze je ujednolicić, bo AI i Google mogą cytować obie wersje:
+
+1. **Liczba gatunków z lęgami:** `/ornitolog/` podaje **35**, strona główna **26**.
+2. **Długość dziennika:** strona główna pisze „20 lat dziennika”, a w `/ornitolog/` dane lęgów kończą się na 2017 r. Trzeba zdecydować, czy dziennik jest prowadzony do dziś.
+3. **Kierunek otworu budki:** `/ornitolog/` mówi „na wschód lub **północny** wschód”, `/ptaki-lasow-i-ogrodow/` „na wschód lub **południowy** wschód”. W artykule użyłem wersji z `/ornitolog/`, opartej na instrukcji Lasów Państwowych.
+
+## 8. Lista kontrolna przed publikacją
+
+- [ ] Tadeusz akceptuje podpis i treść (pkt 4)
+- [ ] Ceny aktualne: karmnik z brzozy od 149 zł, domkowy od 219 zł, budka dla sikor od 99 zł
+- [ ] 2–4 własne zdjęcia z altami (pkt 3)
+- [ ] Yoast: fraza, tytuł SEO, meta opis (pkt 2)
+- [ ] FAQ jako blok Yoast albo JSON-LD (pkt 5)
+- [ ] Linki zwrotne z `/ornitolog/`, `/ptaki-lasow-i-ogrodow/` i strony głównej (pkt 6)
+- [ ] Po publikacji: Search Console → Sprawdzanie adresu URL → „Poproś o zindeksowanie”

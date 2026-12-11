@@ -10,7 +10,7 @@ Stan na: 11.12.2026 (aktualizacja: uwzględnione odpowiedzi pracowni i odległo�
 
 | # | Nazwa | Adres | Dlaczego |
 |---|---|---|---|
-| **1 (polecana)** | **Zeszyt Stolarza**, podtytuł: *poradnik o drewnianych meblach ogrodowych* | `/poradnik/` | Pasuje do istniejącego „Notatnika ornitologa” i do historii rodzinnej pracowni. Ma realnego autora (Tadeusz Lach, stolarz), co wzmacnia wiarygodność (E-E-A-T) i cytowalność przez AI. Nazwa się wyróżnia, a słowo „poradnik” w adresie i w tytule SEO odpowiada na intencję wyszukiwania. |
+| **1 (WYBRANA 11.12.2026)** | **Zeszyt Stolarza**, podtytuł: *poradnik o drewnianych meblach ogrodowych* | `/poradnik/` | Pasuje do istniejącego „Notatnika ornitologa” i do historii rodzinnej pracowni. Ma realnego autora (Tadeusz Lach, stolarz), co wzmacnia wiarygodność (E-E-A-T) i cytowalność przez AI. Nazwa się wyróżnia, a słowo „poradnik” w adresie i w tytule SEO odpowiada na intencję wyszukiwania. |
 | 2 | Poradnik Fabryki Drewna | `/poradnik/` | Najprostsza i od razu zrozumiała, z marką w nazwie, co pomaga AI kojarzyć wiedzę z firmą. Mniej charakteru. |
 | 3 | Drewno w ogrodzie: baza wiedzy | `/baza-wiedzy/` | Fraza w nazwie, ale generyczna. Trudniej ją zapamiętać i odróżnić od konkurencji. |
 
@@ -123,19 +123,19 @@ Intencja: **T** = transakcyjna, **K** = komercyjna (porównanie przed zakupem), 
 - **Intencja:** T (lokalna) · **Strona docelowa:** `/kontakt/` + kategorie
 - **GEO:** tabela poniżej, mapa, godziny otwarcia pracowni, „co zmieści się w przyczepce”. Schemat `LocalBusiness` z `areaServed`.
 
-  Odległości drogowe z Map Google (najszybsza trasa, sprawdzone 11.12.2026; punkt startu Mapy ustawiły na „Fijałkowo, 06-300”, cel to centrum miasta). Koszt liczony jako odległość × 1,50 zł:
+  Odległości drogowe z Map Google (najszybsza trasa, sprawdzone 11.12.2026; punkt startu Mapy ustawiły na „Fijałkowo, 06-300”, cel to centrum miasta). Stawka 1,50 zł/km liczy się **w obie strony** (potwierdzone przez pracownię 11.12.2026), więc koszt = odległość × 2 × 1,50 zł:
 
   | Miejscowość | Odległość | Czas jazdy | Orientacyjny koszt dowozu |
   |---|---|---|---|
-  | Przasnysz | 10,3 km | 13 min | ok. 15 zł |
-  | Maków Mazowiecki | 20,9 km | 24 min | ok. 31 zł |
-  | Ciechanów | 34,5 km | 35 min | ok. 52 zł |
-  | Pułtusk | 40,9 km | 43 min | ok. 61 zł |
-  | Ostrołęka | 48,1 km | 53 min | ok. 72 zł |
-  | Mława | 52,9 km | 56 min | ok. 79 zł |
-  | Warszawa (centrum) | 109 km | 1 godz. 55 min | ok. 164 zł |
+  | Przasnysz | 10,3 km | 13 min | ok. 31 zł |
+  | Maków Mazowiecki | 20,9 km | 24 min | ok. 63 zł |
+  | Ciechanów | 34,5 km | 35 min | ok. 104 zł |
+  | Pułtusk | 40,9 km | 43 min | ok. 123 zł |
+  | Ostrołęka | 48,1 km | 53 min | ok. 144 zł |
+  | Mława | 52,9 km | 56 min | ok. 159 zł |
+  | Warszawa (centrum) | 109 km | 1 godz. 55 min | ok. 327 zł |
 
-  **Do potwierdzenia przez pracownię przed publikacją:** czy stawka 1,50 zł/km liczy się za kilometr w jedną stronę (jak w tabeli), czy w obie strony. Jeśli w obie, koszty trzeba podwoić. Czas jazdy pokazany jest dla samochodu osobowego bez ładunku.
+  W artykule warto jasno napisać „1,50 zł za kilometr, liczone w obie strony”, a na stronie głównej i w `/kontakt/` dopisać „w obie strony” przy stawce, bo dziś pada tam samo „ok. 1,50 zł/km”. Czas jazdy pokazany jest dla samochodu osobowego bez ładunku.
 - **Długość:** 1000–1300 słów · **Priorytet:** szybki zysk (frazy lokalne mają podpowiedzi i słabą konkurencję)
 
 ### 6. Drewniany, metalowy czy plastikowy plac zabaw do ogrodu? Porównanie na lata
@@ -205,7 +205,7 @@ Sezon na meble ogrodowe zaczyna się w marcu, a Google potrzebuje kilku tygodni 
 
 | Termin | Nr | Temat |
 |---|---|---|
-| 15.12.2026 | 11 | Karmnik drewniany czy budka lęgowa |
+| 15.12.2026 | 11 | Karmnik drewniany czy budka lęgowa (**napisany:** `docs/artykuly/01-karmnik-dla-ptakow-drewniany.*`) |
 | 08.01.2027 | 1 | Ile kosztuje drewniany plac zabaw |
 | 15.01.2027 | 2 | Huśtawka ogrodowa z bali: wymiary |
 | 22.01.2027 | 3 | Producent czy market |
