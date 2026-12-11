@@ -1,6 +1,6 @@
 # Plan bloga fabryka-drewna.pl: 12 pierwszych publikacji (SEO + GEO)
 
-Stan na: 11.12.2026. Źródła: analiza 10 podstron fabryka-drewna.pl (tytuły, nagłówki, opisy, treść, dane strukturalne) oraz podpowiedzi wyszukiwarki Google (pl-PL) dla 30 fraz bazowych.
+Stan na: 11.12.2026 (aktualizacja: uwzględnione odpowiedzi pracowni i odległości z Map Google). Źródła: analiza 10 podstron fabryka-drewna.pl (tytuły, nagłówki, opisy, treść, dane strukturalne) oraz podpowiedzi wyszukiwarki Google (pl-PL) dla 30 fraz bazowych.
 
 **Ważne o danych:** podpowiedzi Google pokazują, że ludzie wpisują daną frazę, ale nie mówią, ile razy. W planie **nie ma liczby wyszukiwań**, bo żadne narzędzie z wolumenami nie było podłączone. Przed pisaniem warto sprawdzić wolumeny w Planerze słów kluczowych Google Ads albo w Search Console. Pola oznaczone „do weryfikacji” wymagają sprawdzenia, zanim trafią do tekstu.
 
@@ -44,16 +44,16 @@ Każda z tych fraz pojawia się w podpowiedziach Google, a na stronie jej nie ma
 |---|---|---|---|
 | 1 | **meble ogrodowe drewniane producent** / producent drewnianych mebli ogrodowych | `/` (tytuł lub H1 albo pierwszy akapit) | podpowiedź Google; na stronie 0 wystąpień słowa „producent” |
 | 2 | **z montażem** (plac zabaw do ogrodu z montażem, altana ogrodowa drewniana z montażem) | `/domki-dla-dzieci/`, `/drewniane-wiaty-i-drewutnie/` | podpowiedzi Google; na stronie 0 wystąpień słowa „montaż”, choć firma dowozi i składa |
-| 3 | **obudowa studni głębinowej**, **zabudowa studni kręgowej** | `/obudowy-studni/` | „obudowa studni głębinowej” to pierwsza podpowiedź; na stronie 0 wystąpień. *Do weryfikacji: czy pracownia robi obudowy studni głębinowych.* |
+| 3 | **zabudowa studni kręgowej** | `/obudowy-studni/` | podpowiedź Google; na stronie 0 wystąpień słowa „kręgowa”. **Nie celujemy w „obudowa studni głębinowej”**, bo pracownia ich nie robi. W FAQ podstrony warto dodać jedno zdanie: „Nie robimy obudów studni głębinowych, tylko zabudowy studni kręgowych i studnie ozdobne”. To odfiltruje niepasujące zapytania i da AI jasną odpowiedź. |
 | 4 | **meble ogrodowe z drewna litego** | `/` | podpowiedź Google; strona używa tylko szyku „z litego drewna” |
-| 5 | **altana ogrodowa drewniana 3x3 / 4x4**, **wiata drewniana na samochód / na 2 auta**, **wiata jednospadowa / dwuspadowa**, **drewutnia drewniana** | `/drewniane-wiaty-i-drewutnie/` | wiele podpowiedzi; podstrona ma tylko **78 słów**, bez FAQ, cen i danych produktu |
+| 5 | **altana ogrodowa drewniana na wymiar**, **wiata drewniana na samochód / na 2 auta**, **wiata jednospadowa / dwuspadowa**, **drewutnia drewniana**, **na indywidualne zamówienie** | `/drewniane-wiaty-i-drewutnie/` | wiele podpowiedzi; podstrona ma tylko **78 słów**, bez FAQ i danych produktu. Wiaty i altany robicie wyłącznie na indywidualne zamówienie, więc podstrona **nie podaje cennika ani stałych wymiarów**. Zamiast nich: „od czego zależy cena”, „co przygotować do wyceny” (wymiary miejsca, zdjęcie działki, przeznaczenie) i galeria realizacji z opisami. |
 | 6 | **karmnik dla ptaków drewniany** (duży, stojący), **budka lęgowa dla sikorek** | nowa podstrona `/budki-legowe-i-karmniki/` | podpowiedzi Google; dziś budki są tylko w poradniku `/ornitolog/` i w formularzu, bez strony sprzedażowej |
 | 7 | **huśtawka ogrodowa 3-osobowa**, **huśtawka ogrodowa drewniana dla dorosłych** | `/hustawki-ogrodowe/` | podpowiedzi Google; „dla dorosłych” jest, „3-osobowa” brak |
 | 8 | **stoły biesiadne do ogródka piwnego / agroturystyki** (klient firmowy) | `/stoly-drewniane/` | „ogródek piwny” pada 3 razy, „agroturystyka” ani razu; to zamówienia o większej wartości |
 
 ### Techniczne uwagi do podstron
 
-- Podstrona wiat i altan jako jedyna nie ma `FAQPage` ani `Product`/`Offer`. Trzeba ją przebudować tak jak pozostałe, **zanim** opublikujesz artykuły 8 i 9.
+- Podstrona wiat i altan jako jedyna nie ma `FAQPage`. Trzeba ją przebudować tak jak pozostałe, **zanim** opublikujesz artykuły 8 i 9. Ponieważ nie ma tu stałych cen, zamiast `Product`/`Offer` użyj typu `Service` (usługa: wykonanie wiat i altan na zamówienie, z `areaServed`), plus `FAQPage`.
 - **Nie dodawaj** `AggregateRating` z oceną „4,9 w Google” do danych strukturalnych firmy. Google nie wyświetla gwiazdek z ocen, które firma publikuje sama o sobie, a takie oznaczenie grozi ręczną karą.
 - Mława występuje na 3 podstronach. Brakuje jej na stronie głównej, na `/domki-dla-dzieci/` i na `/kontakt/`. Warto ujednolicić listę miejscowości.
 
@@ -121,7 +121,21 @@ Intencja: **T** = transakcyjna, **K** = komercyjna (porównanie przed zakupem), 
 - **Fraza główna:** meble ogrodowe Ciechanów / Ostrołęka (fraza lokalna, warianty w nagłówkach H2)
 - **Frazy poboczne:** meble ogrodowe Przasnysz · Mława · Maków Mazowiecki · Pułtusk · Warszawa · meble ogrodowe z dowozem
 - **Intencja:** T (lokalna) · **Strona docelowa:** `/kontakt/` + kategorie
-- **GEO:** tabela „miejscowość → odległość z Fijałkowa → orientacyjny koszt (1,50 zł/km)”. *Odległości do uzupełnienia z Map Google, nie szacować.* Mapa, godziny otwarcia pracowni, „co zmieści się w przyczepce”. Schemat `LocalBusiness` z `areaServed`.
+- **GEO:** tabela poniżej, mapa, godziny otwarcia pracowni, „co zmieści się w przyczepce”. Schemat `LocalBusiness` z `areaServed`.
+
+  Odległości drogowe z Map Google (najszybsza trasa, sprawdzone 11.12.2026; punkt startu Mapy ustawiły na „Fijałkowo, 06-300”, cel to centrum miasta). Koszt liczony jako odległość × 1,50 zł:
+
+  | Miejscowość | Odległość | Czas jazdy | Orientacyjny koszt dowozu |
+  |---|---|---|---|
+  | Przasnysz | 10,3 km | 13 min | ok. 15 zł |
+  | Maków Mazowiecki | 20,9 km | 24 min | ok. 31 zł |
+  | Ciechanów | 34,5 km | 35 min | ok. 52 zł |
+  | Pułtusk | 40,9 km | 43 min | ok. 61 zł |
+  | Ostrołęka | 48,1 km | 53 min | ok. 72 zł |
+  | Mława | 52,9 km | 56 min | ok. 79 zł |
+  | Warszawa (centrum) | 109 km | 1 godz. 55 min | ok. 164 zł |
+
+  **Do potwierdzenia przez pracownię przed publikacją:** czy stawka 1,50 zł/km liczy się za kilometr w jedną stronę (jak w tabeli), czy w obie strony. Jeśli w obie, koszty trzeba podwoić. Czas jazdy pokazany jest dla samochodu osobowego bez ładunku.
 - **Długość:** 1000–1300 słów · **Priorytet:** szybki zysk (frazy lokalne mają podpowiedzi i słabą konkurencję)
 
 ### 6. Drewniany, metalowy czy plastikowy plac zabaw do ogrodu? Porównanie na lata
@@ -135,27 +149,28 @@ Intencja: **T** = transakcyjna, **K** = komercyjna (porównanie przed zakupem), 
 ### 7. Jak obudować studnię drewnem? Pomiar kręgu, okrąglaki czy deski, daszek i ceny
 - **Adres:** `/poradnik/jak-obudowac-studnie-drewnem/`
 - **Fraza główna:** zabudowa studni drewniana
-- **Frazy poboczne:** obudowa studni drewniana · zabudowa studni kręgowej · obudowa studni ozdobna · obudowa studni głębinowej (*tylko jeśli pracownia to robi*) · zabudowa studni z daszkiem
+- **Frazy poboczne:** obudowa studni drewniana · zabudowa studni kręgowej · obudowa studni ozdobna · zabudowa studni z daszkiem
+- **Uwaga:** w FAQ artykułu jasno napisać, że pracownia **nie robi obudów studni głębinowych**. Nie używać tej frazy jako celu.
 - **Lokalnie:** obudowy studni Przasnysz / Mazowsze
 - **Intencja:** I→T · **Strona docelowa:** `/obudowy-studni/`
 - **GEO:** instrukcja pomiaru kręgu krok po kroku (oznaczona `HowTo`), tabela „okrąglaki vs deski na zrąb”. Ceny: od 899 zł, z daszkiem od 1199 zł, studnia ozdobna 799 zł, ok. 15 dni.
 - **Długość:** 1300–1600 słów · **Priorytet:** szybki zysk (nisza, w której pracownia ma mocną podstronę)
 
-### 8. Altana ogrodowa drewniana na wymiar: 3x3 czy 4x4, ceny, zgłoszenie budowy
+### 8. Altana ogrodowa drewniana na indywidualne zamówienie: jak zaplanować, od czego zależy cena, zgłoszenie budowy
 - **Adres:** `/poradnik/altana-ogrodowa-drewniana-na-wymiar/`
 - **Fraza główna:** altana ogrodowa drewniana
-- **Frazy poboczne:** altana ogrodowa drewniana 3x3 · 4x4 · z montażem · zabudowana · projekt altany
+- **Frazy poboczne:** altana ogrodowa drewniana na wymiar · na zamówienie · z montażem · zabudowana · projekt altany · altana ogrodowa drewniana 3x3 / 4x4 (tylko jako przykład w tekście, bez cennika)
 - **Lokalnie:** altany ogrodowe Przasnysz / Ciechanów / Warszawa
 - **Intencja:** K→T · **Strona docelowa:** `/drewniane-wiaty-i-drewutnie/` (**najpierw przebudować**)
-- **GEO:** tabela wymiarów i zastosowań. Wymogi prawa budowlanego (zgłoszenie, limity powierzchni) **do weryfikacji z aktualną ustawą**, z linkiem do źródła. Ceny tylko takie, jakie poda pracownia (*do uzupełnienia*).
+- **GEO:** każda altana jest robiona na indywidualne zamówienie, więc **bez cennika i bez stałych wymiarów**. Zamiast nich: tabela „od czego zależy cena” (wielkość, rodzaj dachu, zabudowa ścian, gatunek drewna, dodatki), lista „co przygotować do wyceny” (wymiary miejsca, zdjęcie działki, ile osób ma się zmieścić) i galeria realizacji. Wymogi prawa budowlanego (zgłoszenie, limity powierzchni) **do weryfikacji z aktualną ustawą**, z linkiem do źródła.
 - **Długość:** 1500–1800 słów · **Priorytet:** duża stawka
 
-### 9. Wiata drewniana na samochód i drewutnia: jednospadowa czy dwuspadowa, wymiary na 1 i 2 auta
+### 9. Wiata drewniana na samochód i drewutnia na zamówienie: jednospadowa czy dwuspadowa, jak zaplanować miejsce na 1 lub 2 auta
 - **Adres:** `/poradnik/wiata-drewniana-na-samochod-drewutnia/`
 - **Fraza główna:** wiata drewniana na samochód
 - **Frazy poboczne:** wiata drewniana na 2 auta · jednospadowa / dwuspadowa · wiata ogrodowa · drewutnia drewniana · drewutnia ogrodowa · wiata biesiadna
 - **Intencja:** K→T · **Strona docelowa:** `/drewniane-wiaty-i-drewutnie/`
-- **GEO:** tabela wymiarów (*do potwierdzenia przez pracownię*), porównanie dachów, zdjęcia realizacji z obecnej galerii (wiata garażowa, biesiadna, drewutnia). Prawo budowlane jak w artykule 8.
+- **GEO:** wiaty są robione wyłącznie na indywidualne zamówienie, więc **bez tabeli cen i bez stałych wymiarów**. Zamiast nich: porównanie dachu jedno- i dwuspadowego (zalety i wady), lista „co zmierzyć przed zapytaniem” (miejsce, wjazd, liczba aut, miejsce na drewno) i zdjęcia realizacji z obecnej galerii (wiata garażowa, biesiadna, drewutnia) z opisem, czym każda się różni. Prawo budowlane jak w artykule 8.
 - **Długość:** 1400–1700 słów · **Priorytet:** duża stawka
 
 ### 10. Stoły biesiadne do ogródka piwnego, agroturystyki i na działkę: jakie wybrać na sezon
@@ -203,7 +218,7 @@ Sezon na meble ogrodowe zaczyna się w marcu, a Google potrzebuje kilku tygodni 
 | 12.03.2027 | 10 | Stoły biesiadne dla gastronomii |
 | 19.03.2027 | 12 | Zabezpieczenie i przygotowanie do sezonu |
 
-**Zadania przed startem:** (a) przebudować `/drewniane-wiaty-i-drewutnie/` do 26.02, (b) utworzyć `/budki-legowe-i-karmniki/`, (c) dodać brakujące frazy z sekcji 2 na podstronach, (d) ustawić stronę `/poradnik/` i stronę autora.
+**Zadania przed startem:** (a) przebudować `/drewniane-wiaty-i-drewutnie/` do 26.02 (bez cennika, z akcentem na indywidualne zamówienie i wycenę), (b) utworzyć `/budki-legowe-i-karmniki/`, (c) dodać brakujące frazy z sekcji 2 na podstronach, (d) ustawić stronę `/poradnik/` i stronę autora.
 
 ---
 
