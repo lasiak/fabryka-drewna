@@ -1,0 +1,475 @@
+<!--
+  ZESZYT STOLARZA – strona /poradnik/ (fabryka-drewna.pl)
+  Wklej CAŁOŚĆ do jednego bloku „Własny HTML” na stronie „Zeszyt Stolarza”
+  (slug: poradnik, szablon strony: „Full width no title”).
+  Lista wpisów ładuje się sama z WordPressa (REST API). Lista w <ol data-fdz-static>
+  to wersja dla Google/AI i dla przeglądarek bez JS – dopisuj tu nowe wpisy po publikacji.
+-->
+<style id="fdz-css">
+.fdz{--forest:#1F3D2B;--deep:#16301F;--moss:#4F6F52;--olive:#A3B18A;--sand:#F2EFEA;--paper:#FBFAF6;--ink:#2B2B2B;--lime:#B6F400;--wood:#8B5E3C;--amber:#F5B301;--line:rgba(31,61,43,.12);--grid:rgba(79,111,82,.13);
+  font:400 17px/1.65 'Work Sans',Arial,sans-serif;color:var(--ink);background:var(--sand);-webkit-font-smoothing:antialiased}
+.fdz *,.fdz *::before,.fdz *::after{box-sizing:border-box}
+.fdz a{color:var(--forest)}
+.fdz img{max-width:100%;height:auto;display:block}
+.fdz .fdz-wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.fdz h1,.fdz h2,.fdz h3{font-family:'Fraunces',Georgia,serif !important;color:var(--forest) !important;text-transform:none !important;letter-spacing:-.01em !important;margin:0 !important;font-weight:600 !important;text-align:left !important}
+.fdz p{margin:0 0 1em}
+.fdz button,.fdz input,.fdz select{font:inherit !important;text-transform:none !important;letter-spacing:normal !important;box-shadow:none !important;margin:0 !important;width:auto;height:auto}
+.fdz :focus-visible{outline:3px solid var(--amber) !important;outline-offset:2px}
+.fdz .fdz-sr{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* HERO: strona zeszytu w kratkę ze szkicem huśtawki */
+.fdz-hero{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--line);position:relative}
+.fdz-hero::before{content:"";position:absolute;top:0;bottom:0;left:max(18px,calc(50% - 610px));width:2px;background:rgba(200,70,60,.35)}
+.fdz-hero .fdz-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;padding-top:64px;padding-bottom:56px}
+.fdz-hero h1{font-size:clamp(44px,6.4vw,84px) !important;line-height:.95 !important;font-weight:700 !important;font-variation-settings:"SOFT" 100,"WONK" 1}
+.fdz-lead{font-size:19px;line-height:1.55;max-width:34ch;margin:22px 0 0 !important;color:var(--deep)}
+.fdz-sign{margin-top:22px !important;font:italic 400 16px/1.4 'Fraunces',Georgia,serif;color:var(--moss)}
+.fdz-sketch{width:100%;height:auto;overflow:visible}
+.fdz-sketch .pen{fill:none;stroke:var(--forest);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fdz-sketch .thin{stroke-width:1.4}
+.fdz-sketch .dim{fill:none;stroke:var(--wood);stroke-width:1.2}
+.fdz-sketch .dimtxt{font:italic 500 15px 'Fraunces',Georgia,serif;fill:var(--wood)}
+.fdz-sketch .note{font:400 13px 'Work Sans',Arial,sans-serif;fill:var(--moss)}
+.fdz-sketch .draw{stroke-dasharray:var(--len,1200);stroke-dashoffset:var(--len,1200);animation:fdz-draw 1.6s cubic-bezier(.6,.1,.3,1) forwards;animation-delay:var(--d,0s)}
+.fdz-sketch .fade{opacity:0;animation:fdz-fade .6s ease forwards;animation-delay:var(--d,1.6s)}
+@keyframes fdz-draw{to{stroke-dashoffset:0}}
+@keyframes fdz-fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fdz-sketch .draw{animation:none;stroke-dashoffset:0}.fdz-sketch .fade{animation:none;opacity:1}}
+
+/* ZAKŁADKI DZIAŁÓW */
+.fdz-tabsbar{position:sticky;top:0;z-index:20;background:var(--sand);border-bottom:2px solid var(--forest)}
+.fdz-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:14px;list-style:none !important;margin:0 !important}
+.fdz-tabs::-webkit-scrollbar{display:none}
+.fdz-tabs li{list-style:none !important;margin:0 !important;padding:0 !important}
+.fdz-tab{display:block;white-space:nowrap;text-decoration:none !important;padding:10px 16px 9px;border-radius:9px 9px 0 0;border:1px solid var(--line);border-bottom:0;background:#E7E2D8;color:var(--deep) !important;font:500 15px/1.2 'Work Sans',Arial,sans-serif;transition:background .15s,color .15s}
+.fdz-tab:hover{background:#DCD5C7}
+.fdz-tab[aria-current="page"]{background:var(--forest);color:var(--sand) !important;border-color:var(--forest)}
+.fdz-tab small{font-size:12px;opacity:.7;margin-left:6px}
+.fdz-tools{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 0}
+.fdz-search{position:relative;flex:0 1 340px}
+.fdz-search input{width:100% !important;padding:11px 14px 11px 40px !important;border:1px solid var(--line) !important;border-radius:10px !important;background:#fff !important;color:var(--ink) !important;font-size:16px !important}
+.fdz-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--moss);fill:none;stroke-width:2}
+.fdz-count{color:var(--moss);font-size:15px;margin:0 !important}
+
+/* NAJNOWSZY WPIS */
+.fdz-main{padding:28px 0 72px}
+.fdz-feature{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none !important;color:inherit !important;margin-bottom:44px}
+.fdz-feature-img{aspect-ratio:16/10;background:#E7E2D8 center/cover no-repeat;min-height:100%}
+.fdz-feature-body{padding:34px 36px;display:flex;flex-direction:column;justify-content:center}
+.fdz-feature h2{font-size:clamp(26px,2.6vw,36px) !important;line-height:1.12 !important;margin:10px 0 14px !important}
+.fdz-feature p{color:#44513F;margin:0 0 18px}
+.fdz-feature:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.fdz-cat{display:inline-block;font:500 14px/1.2 'Work Sans',Arial,sans-serif;color:var(--wood)}
+.fdz-read{font-size:15px;color:var(--moss)}
+
+/* SPIS TREŚCI */
+.fdz-index-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--forest);padding-bottom:10px;margin-bottom:6px}
+.fdz-index-head h2{font-size:28px !important}
+.fdz-index{list-style:none !important;margin:0 !important;padding:0 !important;counter-reset:fdzp}
+.fdz-row{list-style:none !important;margin:0 !important;border-bottom:1px solid var(--line)}
+.fdz-row a{display:grid;grid-template-columns:2.6em 88px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;text-decoration:none !important;color:inherit !important}
+.fdz-num{font:italic 500 20px 'Fraunces',Georgia,serif;color:var(--olive);text-align:right}
+.fdz-thumb{width:88px;aspect-ratio:4/3;border-radius:4px;background:#E7E2D8 center/cover no-repeat}
+.fdz-line{display:flex;align-items:baseline;gap:10px;min-width:0}
+.fdz-title{font:600 20px/1.3 'Fraunces',Georgia,serif;color:var(--forest)}
+.fdz-dots{flex:1;min-width:24px;border-bottom:2px dotted rgba(79,111,82,.45);transform:translateY(-5px)}
+.fdz-min{white-space:nowrap;font-size:15px;color:var(--moss)}
+.fdz-sub{display:block;margin-top:3px;font-size:14.5px;color:var(--moss)}
+.fdz-row a:hover .fdz-title{text-decoration:underline;text-underline-offset:4px}
+.fdz-row.is-soon a{cursor:default}
+.fdz-row.is-soon .fdz-title{color:#6C7A66;font-weight:500}
+.fdz-row.is-soon .fdz-thumb{background:repeating-linear-gradient(135deg,#E7E2D8 0 8px,#EFEBE3 8px 16px)}
+.fdz-empty{padding:28px 0;color:var(--moss)}
+.fdz-empty button{background:none !important;border:0 !important;color:var(--forest) !important;text-decoration:underline;cursor:pointer;padding:0 !important}
+.fdz h2.fdz-soon-head{margin:44px 0 4px !important;font-size:22px !important}
+
+/* MARGINES: NARZĘDZIA */
+.fdz-margin{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:64px}
+.fdz-tool{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:28px 28px 26px}
+.fdz-tool h2{font-size:25px !important;margin-bottom:6px !important}
+.fdz-tool > p{color:#44513F;font-size:16px}
+.fdz-ruler{position:relative;margin:22px 0 0;height:158px}
+.fdz-ruler-bar{position:absolute;left:0;right:0;top:58px;height:30px;border-radius:3px;background:var(--amber);background-image:repeating-linear-gradient(90deg,rgba(43,43,43,.55) 0 1px,transparent 1px 100%);background-size:calc(100% / 11) 9px;background-repeat:repeat-x;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)}
+.fdz-ruler-bar::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(43,43,43,.35) 0 1px,transparent 1px 100%);background-size:calc(100% / 55) 5px;background-repeat:repeat-x}
+.fdz-tick{position:absolute;transform:translateX(-50%);background:none !important;border:0 !important;padding:0 !important;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:var(--deep) !important;font:500 12.5px/1 'Work Sans',Arial,sans-serif !important}
+.fdz-tick::after{content:"";width:2px;height:var(--h);background:var(--deep)}
+.fdz-tick.down{flex-direction:column-reverse}
+.fdz-tick span{white-space:nowrap;padding:3px 6px;border-radius:4px;background:rgba(251,250,246,.9)}
+.fdz-tick.is-on span{background:var(--forest);color:var(--sand)}
+.fdz-tick.end{transform:translateX(-100%);align-items:flex-end}
+.fdz-ruler-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--moss);margin-top:4px}
+.fdz-form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px}
+.fdz-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--moss)}
+.fdz-form input,.fdz-form select{padding:9px 12px !important;border:1px solid rgba(31,61,43,.25) !important;border-radius:8px !important;background:#fff !important;color:var(--ink) !important;font-size:16px !important;min-width:120px}
+.fdz-out{margin-top:18px !important;padding:16px 18px;background:#fff;border-left:4px solid var(--lime);border-radius:4px;font-size:16px}
+.fdz-out strong{font:600 24px/1.2 'Fraunces',Georgia,serif;color:var(--forest);display:block}
+.fdz-fine{font-size:13.5px;color:var(--moss);margin:12px 0 0 !important}
+
+/* Z WARSZTATU: pasek zdjęć */
+.fdz-strip{margin-top:64px}
+.fdz-strip h2{font-size:28px !important;margin-bottom:16px !important}
+.fdz-strip ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;list-style:none !important;margin:0 !important;padding:0 0 10px !important;scroll-snap-type:x mandatory}
+.fdz-strip li{list-style:none !important;margin:0 !important;scroll-snap-align:start}
+.fdz-strip a{display:block;text-decoration:none !important;color:var(--deep) !important;font-size:15px}
+.fdz-strip img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:4px;margin-bottom:8px}
+
+/* AUTOR + PTAKI */
+.fdz-people{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:64px;align-items:stretch}
+.fdz-author{padding:32px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.fdz-author blockquote{margin:0 0 18px !important;padding:0 !important;border:0 !important;font:italic 400 clamp(22px,2.2vw,28px)/1.3 'Fraunces',Georgia,serif;color:var(--forest);background:none !important}
+.fdz-author p{font-size:16px;color:#44513F}
+.fdz-birds{position:relative;border-radius:6px;overflow:hidden;min-height:320px;background:var(--deep) center/cover no-repeat;display:flex;align-items:flex-end;text-decoration:none !important}
+.fdz-birds::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,48,31,0) 30%,rgba(22,48,31,.88) 100%)}
+.fdz-birds div{position:relative;padding:26px 28px;color:var(--sand)}
+.fdz-birds h2{color:var(--sand) !important;font-size:26px !important;margin-bottom:6px !important}
+.fdz-birds p{margin:0 !important;font-size:16px;color:#DDE5D6}
+
+/* CTA */
+.fdz-cta{background:var(--forest);color:var(--sand)}
+.fdz-cta .fdz-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-top:44px;padding-bottom:44px}
+.fdz-cta h2{color:var(--sand) !important;font-size:clamp(24px,2.6vw,32px) !important;max-width:24ch}
+.fdz-cta p{margin:8px 0 0 !important;color:#C9D3C4;font-size:16px}
+.fdz-btns{display:flex;flex-wrap:wrap;gap:12px}
+.fdz-btn{display:inline-block;padding:14px 22px;border-radius:10px;font:600 16px/1 'Work Sans',Arial,sans-serif;text-decoration:none !important;background:var(--lime);color:var(--deep) !important}
+.fdz-btn.ghost{background:transparent;color:var(--sand) !important;border:1px solid rgba(242,239,234,.45)}
+
+@media (max-width:900px){
+  .fdz-hero .fdz-wrap{grid-template-columns:1fr;padding-top:40px;gap:20px}
+  .fdz-feature,.fdz-margin,.fdz-people{grid-template-columns:1fr}
+  .fdz-feature-img{min-height:220px}
+  .fdz-feature-body{padding:24px 22px}
+}
+@media (max-width:600px){
+  .fdz{font-size:16px}
+  .fdz .fdz-wrap{padding:0 18px}
+  .fdz-row a{grid-template-columns:64px minmax(0,1fr);gap:14px}
+  .fdz-num{display:none}
+  .fdz-thumb{width:64px}
+  .fdz-title{font-size:17.5px}
+  .fdz-dots{display:none}
+  .fdz-line{flex-direction:column;gap:2px}
+  .fdz-tools{flex-direction:column;align-items:stretch}
+  .fdz-search{flex:auto}
+  .fdz-tool{padding:22px 18px}
+  .fdz-tick{font-size:11.5px !important}
+}
+</style>
+
+<div class="fdz" id="zeszyt">
+
+<header class="fdz-hero">
+  <div class="fdz-wrap">
+    <div>
+      <h1>Zeszyt Stolarza</h1>
+      <p class="fdz-lead">Poradnik z pracowni w Fijałkowie: ile co kosztuje, jakie wymiary się sprawdzają, jak drewno przetrwa zimę. Piszemy to, o co klienci pytają nas przez telefon.</p>
+      <p class="fdz-sign">Tadeusz Lach i rodzina, Fabryka Drewna pod Przasnyszem</p>
+    </div>
+    <svg class="fdz-sketch" viewBox="0 0 560 400" role="img" aria-labelledby="fdz-sk-t">
+      <title id="fdz-sk-t">Szkic techniczny drewnianej huśtawki ogrodowej z wymiarami: rama 250 cm szerokości i około 200 cm wysokości, ława 160 cm</title>
+      <!-- grunt -->
+      <path class="pen thin draw" style="--len:520;--d:0s" d="M20 350 H540"/>
+      <!-- nogi ramy (A) -->
+      <path class="pen draw" style="--len:330;--d:.1s" d="M78 350 L150 62"/>
+      <path class="pen draw" style="--len:330;--d:.2s" d="M222 350 L150 62"/>
+      <path class="pen draw" style="--len:330;--d:.3s" d="M338 350 L410 62"/>
+      <path class="pen draw" style="--len:330;--d:.4s" d="M482 350 L410 62"/>
+      <!-- belka górna -->
+      <path class="pen draw" style="--len:340;--d:.6s;stroke-width:5" d="M126 62 H434"/>
+      <!-- zastrzały -->
+      <path class="pen thin draw" style="--len:120;--d:.8s" d="M112 214 H188"/>
+      <path class="pen thin draw" style="--len:120;--d:.85s" d="M372 214 H448"/>
+      <!-- łańcuchy -->
+      <path class="pen thin draw" style="--len:200;--d:1s;stroke-dasharray:4 5" d="M200 66 V238"/>
+      <path class="pen thin draw" style="--len:200;--d:1.05s;stroke-dasharray:4 5" d="M360 66 V238"/>
+      <!-- ława z oparciem -->
+      <path class="pen draw" style="--len:420;--d:1.15s" d="M184 238 H376 L370 254 H190 Z"/>
+      <path class="pen draw" style="--len:420;--d:1.25s" d="M192 238 L186 186 H374 L368 238"/>
+      <path class="pen thin draw" style="--len:200;--d:1.35s" d="M190 204 H370 M189 220 H371"/>
+      <!-- wymiary -->
+      <g class="dim fade" style="--d:1.7s">
+        <path d="M78 378 H482 M78 370 V386 M482 370 V386"/>
+        <path d="M520 62 V350 M512 62 H528 M512 350 H528"/>
+        <path d="M184 282 H376 M184 274 V290 M376 274 V290"/>
+      </g>
+      <g class="fade" style="--d:1.9s">
+        <text class="dimtxt" x="280" y="398" text-anchor="middle">rama 250 cm</text>
+        <text class="dimtxt" x="532" y="210" transform="rotate(-90 532 210)" text-anchor="middle">ok. 200 cm</text>
+        <text class="dimtxt" x="280" y="304" text-anchor="middle">ława 160 cm</text>
+        <text class="note" x="24" y="40">huśtawka z bali sosnowych, rys. 1</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<nav class="fdz-tabsbar" aria-label="Działy Zeszytu Stolarza">
+  <div class="fdz-wrap">
+    <ul class="fdz-tabs" data-fdz-tabs>
+      <li><a class="fdz-tab" href="/poradnik/" data-cat="" aria-current="page">Wszystko</a></li>
+      <li><a class="fdz-tab" href="/poradnik/temat/place-zabaw/" data-cat="place-zabaw">Domki i place zabaw</a></li>
+      <li><a class="fdz-tab" href="/poradnik/temat/hustawki/" data-cat="hustawki">Huśtawki</a></li>
+      <li><a class="fdz-tab" href="/poradnik/temat/stoly/" data-cat="stoly">Stoły i zestawy biesiadne</a></li>
+      <li><a class="fdz-tab" href="/poradnik/temat/altany-wiaty/" data-cat="altany-wiaty">Altany i wiaty</a></li>
+      <li><a class="fdz-tab" href="/poradnik/temat/studnie/" data-cat="studnie">Studnie</a></li>
+      <li><a class="fdz-tab" href="/poradnik/temat/ptaki/" data-cat="ptaki">Ptaki w ogrodzie</a></li>
+      <li><a class="fdz-tab" href="/poradnik/temat/drewno/" data-cat="drewno">Drewno i pielęgnacja</a></li>
+      <li><a class="fdz-tab" href="/poradnik/temat/zamawianie/" data-cat="zamawianie">Zamawianie i dowóz</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="fdz-main">
+  <div class="fdz-wrap">
+    <div class="fdz-tools">
+      <label class="fdz-search">
+        <span class="fdz-sr">Szukaj w Zeszycie</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="search" placeholder="Szukaj, np. impregnat, wymiary stołu" data-fdz-q>
+      </label>
+      <p class="fdz-count" data-fdz-count aria-live="polite"></p>
+    </div>
+
+    <div data-fdz-feature></div>
+
+    <section aria-labelledby="fdz-idx">
+      <div class="fdz-index-head"><h2 id="fdz-idx">Spis treści</h2></div>
+      <!-- Lista statyczna: dla wyszukiwarek, AI i bez JS. Po publikacji wpisu dopisz go tutaj. -->
+      <ol class="fdz-index" data-fdz-static>
+        <li class="fdz-row" data-cat="ptaki">
+          <a href="/poradnik/karmnik-dla-ptakow-drewniany/">
+            <span class="fdz-num">1</span>
+            <span class="fdz-thumb" style="background-image:url(https://fabryka-drewna.pl/wp-content/uploads/2026/12/karmnik-dla-ptakow-z-galezi-brzozy.jpg)"></span>
+            <span><span class="fdz-line"><span class="fdz-title">Karmnik dla ptaków drewniany czy budka lęgowa? Co wybrać i kiedy powiesić</span><span class="fdz-dots"></span><span class="fdz-min">7 min</span></span>
+            <span class="fdz-sub">Ptaki w ogrodzie</span></span>
+          </a>
+        </li>
+      </ol>
+      <p class="fdz-empty" data-fdz-empty hidden>Nic nie pasuje do tego wyszukiwania. <button type="button" data-fdz-reset>Pokaż wszystkie wpisy</button></p>
+
+      <h2 class="fdz-soon-head">Następne strony zeszytu</h2>
+      <ol class="fdz-index" data-fdz-soon>
+        <li class="fdz-row is-soon" data-slug="ile-kosztuje-drewniany-plac-zabaw" data-cat="place-zabaw"><a aria-disabled="true"><span class="fdz-num"></span><span class="fdz-thumb"></span><span><span class="fdz-line"><span class="fdz-title">Ile kosztuje drewniany plac zabaw do ogrodu? Ceny modułów i przykładowe zestawy</span><span class="fdz-dots"></span><span class="fdz-min">8 stycznia</span></span><span class="fdz-sub">Domki i place zabaw</span></span></a></li>
+        <li class="fdz-row is-soon" data-slug="hustawka-ogrodowa-z-bali-wymiary" data-cat="hustawki"><a aria-disabled="true"><span class="fdz-num"></span><span class="fdz-thumb"></span><span><span class="fdz-line"><span class="fdz-title">Huśtawka ogrodowa z bali dla dorosłych: wymiary, sosna czy dąb, z daszkiem czy bez</span><span class="fdz-dots"></span><span class="fdz-min">15 stycznia</span></span><span class="fdz-sub">Huśtawki</span></span></a></li>
+        <li class="fdz-row is-soon" data-slug="meble-ogrodowe-z-drewna-producent-czy-market" data-cat="drewno"><a aria-disabled="true"><span class="fdz-num"></span><span class="fdz-thumb"></span><span><span class="fdz-line"><span class="fdz-title">Meble ogrodowe z litego drewna od producenta czy z marketu?</span><span class="fdz-dots"></span><span class="fdz-min">22 stycznia</span></span><span class="fdz-sub">Drewno i pielęgnacja</span></span></a></li>
+        <li class="fdz-row is-soon" data-slug="stol-ogrodowy-z-lawkami-wymiary" data-cat="stoly"><a aria-disabled="true"><span class="fdz-num"></span><span class="fdz-thumb"></span><span><span class="fdz-line"><span class="fdz-title">Stół ogrodowy z ławkami dla 6, 8 czy 10 osób? Jak dobrać wymiary</span><span class="fdz-dots"></span><span class="fdz-min">29 stycznia</span></span><span class="fdz-sub">Stoły i zestawy biesiadne</span></span></a></li>
+      </ol>
+    </section>
+
+    <div class="fdz-margin">
+      <section class="fdz-tool" aria-labelledby="fdz-km-h">
+        <h2 id="fdz-km-h">Ile kosztuje dowóz?</h2>
+        <p>Liczymy 1,50 zł za kilometr w obie strony: do Ciebie i z powrotem do pracowni. Odległości drogowe z Fijałkowa według Map Google.</p>
+        <div class="fdz-ruler" data-fdz-ruler aria-label="Miejscowości na miarce według odległości"><div class="fdz-ruler-bar"></div></div>
+        <div class="fdz-ruler-scale" aria-hidden="true"><span>0 km</span><span>55 km</span><span>110 km</span></div>
+        <form class="fdz-form" data-fdz-km onsubmit="return false">
+          <label>Miejscowość
+            <select data-fdz-city>
+              <option value="10.3" data-t="13 min">Przasnysz</option>
+              <option value="20.9" data-t="24 min">Maków Mazowiecki</option>
+              <option value="34.5" data-t="35 min" selected>Ciechanów</option>
+              <option value="40.9" data-t="43 min">Pułtusk</option>
+              <option value="48.1" data-t="53 min">Ostrołęka</option>
+              <option value="52.9" data-t="56 min">Mława</option>
+              <option value="109" data-t="1 h 55 min">Warszawa (centrum)</option>
+              <option value="">inna, wpiszę km</option>
+            </select>
+          </label>
+          <label>Odległość w jedną stronę
+            <input type="number" min="0" max="600" step="0.1" inputmode="decimal" data-fdz-kmin value="34.5" style="width:130px">
+          </label>
+        </form>
+        <p class="fdz-out" data-fdz-kmout aria-live="polite"></p>
+        <p class="fdz-fine">Kwota orientacyjna. Dokładną cenę dowozu podamy przy zamówieniu. Możesz też odebrać mebel sam w Fijałkowie.</p>
+      </section>
+
+      <section class="fdz-tool" aria-labelledby="fdz-dt-h">
+        <h2 id="fdz-dt-h">Kiedy będzie gotowe?</h2>
+        <p>Każdy mebel robimy od zera, na zamówienie. Wybierz, co chcesz zamówić, a pokażemy orientacyjny termin odbioru, jeśli zamówisz dziś.</p>
+        <form class="fdz-form" data-fdz-date onsubmit="return false">
+          <label>Co zamawiasz
+            <select data-fdz-prod>
+              <option value="21" data-url="/domki-dla-dzieci/">Domek lub plac zabaw (ok. 3 tygodnie)</option>
+              <option value="10" data-url="/hustawki-ogrodowe/">Huśtawka ogrodowa (ok. 10 dni)</option>
+              <option value="15" data-url="/stoly-drewniane/">Stół lub zestaw biesiadny (ok. 15 dni)</option>
+              <option value="15" data-url="/obudowy-studni/">Obudowa studni (ok. 15 dni)</option>
+              <option value="0" data-url="/drewniane-wiaty-i-drewutnie/">Wiata, altana, drewutnia</option>
+            </select>
+          </label>
+        </form>
+        <p class="fdz-out" data-fdz-dateout aria-live="polite"></p>
+        <p class="fdz-fine">Termin orientacyjny, liczony w dniach kalendarzowych. Dokładną datę potwierdzamy przy zamówieniu.</p>
+      </section>
+    </div>
+
+    <section class="fdz-strip" aria-labelledby="fdz-strip-h">
+      <h2 id="fdz-strip-h">Z warsztatu</h2>
+      <ul>
+        <li><a href="/domki-dla-dzieci/"><img loading="lazy" src="https://fabryka-drewna.pl/wp-content/uploads/2026/12/plac-zabaw-z-wieza-hustawkami-i-piaskownica-768x432.jpg" alt="Drewniany plac zabaw z wieżą z daszkiem, schodkami, dwiema huśtawkami i piaskownicą" width="768" height="432">Domki i place zabaw</a></li>
+        <li><a href="/hustawki-ogrodowe/"><img loading="lazy" src="https://fabryka-drewna.pl/wp-content/uploads/2026/12/drewniana-hustawka-ogrodowa-z-krzywych-bali-768x432.jpg" alt="Drewniana huśtawka ogrodowa z krzywych bali sosnowych z ławą na łańcuchach" width="768" height="432">Huśtawki ogrodowe</a></li>
+        <li><a href="/stoly-drewniane/"><img loading="lazy" src="https://fabryka-drewna.pl/wp-content/uploads/2026/12/stol-ogrodowy-z-blatem-z-grubych-desek-768x432.jpg" alt="Drewniany stół ogrodowy z blatem z grubych desek sosnowych i ławami" width="768" height="432">Stoły i zestawy</a></li>
+        <li><a href="/obudowy-studni/"><img loading="lazy" src="https://fabryka-drewna.pl/wp-content/uploads/2026/12/obudowa-studni-drewniana-z-daszkiem-768x432.jpg" alt="Drewniana obudowa studni z desek łączonych na zrąb, z dwuspadowym daszkiem" width="768" height="432">Obudowy studni</a></li>
+        <li><a href="/drewniane-wiaty-i-drewutnie/"><img loading="lazy" src="https://fabryka-drewna.pl/wp-content/uploads/2017/03/altana_fabryka-drewna-1024x576.jpg" alt="Drewniana altana ogrodowa z dachem, stołem i ławami pod drzewami" width="1024" height="576">Altany i wiaty</a></li>
+        <li><a href="/ornitolog/"><img loading="lazy" src="https://fabryka-drewna.pl/wp-content/uploads/2026/12/karmnik-dla-ptakow-z-galezi-brzozy.jpg" alt="Karmnik dla ptaków z daszkiem z witek brzozowych na stojaku z gałęzi">Karmniki i budki</a></li>
+      </ul>
+    </section>
+
+    <div class="fdz-people">
+      <section class="fdz-author" aria-labelledby="fdz-au-h">
+        <h2 id="fdz-au-h" class="fdz-sr">Kto pisze Zeszyt</h2>
+        <blockquote>„Jak się przyrodę kocha, to Ona się odwdzięcza podwójnie.”</blockquote>
+        <p>Tak zapisałem w dzienniku w 2017 roku. Nazywam się Tadeusz Lach. Z rodziną prowadzimy Fabrykę Drewna w Fijałkowie pod Przasnyszem: robimy domki, huśtawki, stoły i obudowy studni z sosnowych bali. W Zeszycie piszę to, co tłumaczę klientom przy odbiorze, z cenami i wymiarami z naszej pracowni.</p>
+        <p style="margin:0"><a href="/kontakt/">Napisz albo zadzwoń z pytaniem do Zeszytu</a></p>
+      </section>
+      <a class="fdz-birds" href="/ornitolog/" style="background-image:url(https://fabryka-drewna.pl/wp-content/uploads/2026/12/sojki-piskleta-gniazdo-fijalkowo.jpg)">
+        <div>
+          <h2>Kącik Ornitologa</h2>
+          <p>Dziennik ptaków z naszej działki od 2006 roku: 70 gatunków, w tym 35 z udokumentowanymi lęgami. Jest też <span style="text-decoration:underline">atlas 22 gatunków z quizem</span>.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</main>
+
+<section class="fdz-cta">
+  <div class="fdz-wrap">
+    <div>
+      <h2>Masz pytanie, którego nie ma w Zeszycie?</h2>
+      <p>Pon.–pt. 10:00–18:00, Fijałkowo 12a, 06-300 Przasnysz</p>
+    </div>
+    <div class="fdz-btns">
+      <a class="fdz-btn" href="tel:+48660271250">Zadzwoń: 660 271 250</a>
+      <a class="fdz-btn ghost" href="https://wa.me/48796626435">Napisz na WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Blog","@id":"https://fabryka-drewna.pl/poradnik/#blog","name":"Zeszyt Stolarza","url":"https://fabryka-drewna.pl/poradnik/","inLanguage":"pl-PL",
+  "description":"Poradnik Fabryki Drewna z Fijałkowa pod Przasnyszem: ceny, wymiary i pielęgnacja drewnianych mebli ogrodowych, placów zabaw, huśtawek, stołów i obudów studni.",
+  "publisher":{"@type":"Organization","name":"Fabryka Drewna","url":"https://fabryka-drewna.pl/","logo":"https://fabryka-drewna.pl/wp-content/uploads/2026/12/logo-poziome-kolor.png"},
+  "author":{"@type":"Person","name":"Tadeusz Lach"}},
+ {"@type":"BreadcrumbList","itemListElement":[
+  {"@type":"ListItem","position":1,"name":"Fabryka Drewna","item":"https://fabryka-drewna.pl/"},
+  {"@type":"ListItem","position":2,"name":"Zeszyt Stolarza","item":"https://fabryka-drewna.pl/poradnik/"}]}
+]}
+</script>
+
+<script id="fdz-js">
+(function(){
+  var root=document.getElementById('zeszyt'); if(!root) return;
+  var $=function(s,c){return (c||root).querySelector(s)}, $$=function(s,c){return [].slice.call((c||root).querySelectorAll(s))};
+  var API=(window.FDZ_API||'/wp-json/wp/v2/');
+  var CATS={'place-zabaw':'Domki i place zabaw','hustawki':'Huśtawki','stoly':'Stoły i zestawy biesiadne','altany-wiaty':'Altany i wiaty','studnie':'Studnie','ptaki':'Ptaki w ogrodzie','drewno':'Drewno i pielęgnacja','zamawianie':'Zamawianie i dowóz'};
+  var list=$('[data-fdz-static]'), soon=$('[data-fdz-soon]'), feat=$('[data-fdz-feature]'), q=$('[data-fdz-q]'), cnt=$('[data-fdz-count]'), empty=$('[data-fdz-empty]');
+  var state={cat:'',q:''};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function txt(html){var d=document.createElement('div');d.innerHTML=html||'';return (d.textContent||'').trim()}
+  function dateTxt(iso){try{return new Date(iso).toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'})}catch(e){return ''}}
+
+  /* 1. Wpisy z WordPressa */
+  function render(posts){
+    if(!posts.length) return;
+    var slugs={};
+    list.innerHTML=posts.map(function(p,i){
+      slugs[p.slug]=1;
+      return '<li class="fdz-row" data-cat="'+esc(p.cat)+'" data-text="'+esc((p.title+' '+p.excerpt).toLowerCase())+'"><a href="'+esc(p.link)+'">'+
+        '<span class="fdz-num">'+(posts.length-i)+'</span>'+
+        '<span class="fdz-thumb"'+(p.img?' style="background-image:url('+esc(p.thumb||p.img)+')"':'')+'></span>'+
+        '<span><span class="fdz-line"><span class="fdz-title">'+esc(p.title)+'</span><span class="fdz-dots"></span><span class="fdz-min">'+p.min+' min</span></span>'+
+        '<span class="fdz-sub">'+esc(CATS[p.cat]||p.catName||'')+', '+dateTxt(p.date)+'</span></span></a></li>';
+    }).join('');
+    var f=posts[0];
+    feat.innerHTML='<a class="fdz-feature" href="'+esc(f.link)+'"><span class="fdz-feature-img" style="'+(f.img?'background-image:url('+esc(f.img)+')':'')+'" role="img" aria-label="'+esc(f.alt||f.title)+'"></span>'+
+      '<span class="fdz-feature-body"><span class="fdz-cat">Najnowsza strona, '+esc(CATS[f.cat]||'')+'</span><h2>'+esc(f.title)+'</h2><p>'+esc(f.excerpt.slice(0,220))+(f.excerpt.length>220?'…':'')+'</p><span class="fdz-read">'+f.min+' min czytania, '+dateTxt(f.date)+'</span></span></a>';
+    $$('.fdz-row',soon).forEach(function(li){ if(slugs[li.getAttribute('data-slug')]) li.remove(); });
+    if(!soon.children.length){ soon.previousElementSibling.hidden=true; }
+    apply();
+  }
+  function load(){
+    if(!window.fetch) return;
+    Promise.all([
+      fetch(API+'categories?per_page=100&_fields=id,slug,name').then(function(r){return r.json()}),
+      fetch(API+'posts?per_page=50&_embed=wp:featuredmedia&_fields=id,slug,link,date,title,excerpt,content,categories,_links,_embedded').then(function(r){return r.json()})
+    ]).then(function(res){
+      var cats={}; (res[0]||[]).forEach(function(c){cats[c.id]=c});
+      var posts=(res[1]||[]).map(function(p){
+        var c=(p.categories||[]).map(function(id){return cats[id]}).filter(function(c){return c&&CATS[c.slug]})[0]||{};
+        var m=p._embedded&&p._embedded['wp:featuredmedia']&&p._embedded['wp:featuredmedia'][0]||{};
+        var sz=m.media_details&&m.media_details.sizes||{};
+        var words=txt(p.content&&p.content.rendered).split(/\s+/).length;
+        return {slug:p.slug,link:p.link,date:p.date,title:txt(p.title.rendered),excerpt:txt(p.excerpt.rendered),cat:c.slug||'',catName:c.name,
+          img:(sz.large||sz.medium_large||{}).source_url||m.source_url,thumb:(sz.medium||sz.thumbnail||{}).source_url,alt:m.alt_text,min:Math.max(1,Math.round(words/200))};
+      });
+      render(posts);
+    }).catch(function(){ /* zostaje lista statyczna */ });
+  }
+
+  /* 2. Zakładki i wyszukiwarka */
+  function apply(){
+    var shown=0, rows=$$('.fdz-row',list);
+    rows.forEach(function(li){
+      var t=li.getAttribute('data-text')||li.textContent.toLowerCase();
+      var ok=(!state.cat||li.getAttribute('data-cat')===state.cat)&&(!state.q||t.indexOf(state.q)>-1);
+      li.hidden=!ok; if(ok) shown++;
+    });
+    $$('.fdz-row',soon).forEach(function(li){li.hidden=!!state.q||(state.cat&&li.getAttribute('data-cat')!==state.cat)});
+    feat.hidden=!!(state.cat||state.q);
+    empty.hidden=shown>0;
+    cnt.textContent=shown===1?'1 wpis':(shown+' '+((shown%10>=2&&shown%10<=4&&(shown%100<10||shown%100>=20))?'wpisy':'wpisów'));
+  }
+  $$('.fdz-tab').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey) return; e.preventDefault();
+      state.cat=a.getAttribute('data-cat');
+      $$('.fdz-tab').forEach(function(x){x.removeAttribute('aria-current')}); a.setAttribute('aria-current','page');
+      history.replaceState(null,'',state.cat?('#'+state.cat):location.pathname);
+      apply();
+    });
+  });
+  q.addEventListener('input',function(){state.q=q.value.trim().toLowerCase();apply()});
+  $('[data-fdz-reset]').addEventListener('click',function(){q.value='';state={cat:'',q:''};$$('.fdz-tab')[0].click()});
+  if(location.hash&&CATS[location.hash.slice(1)]){var t=$('.fdz-tab[data-cat="'+location.hash.slice(1)+'"]'); if(t) t.click();}
+
+  /* 3. Kalkulator dowozu z miarką */
+  var sel=$('[data-fdz-city]'), kmIn=$('[data-fdz-kmin]'), kmOut=$('[data-fdz-kmout]'), ruler=$('[data-fdz-ruler]'), MAX=110;
+  var zl=function(v){return v.toLocaleString('pl-PL',{maximumFractionDigits:0})};
+  function calc(){
+    var km=parseFloat(String(kmIn.value).replace(',','.'));
+    if(!(km>0)){kmOut.innerHTML='Wpisz odległość w kilometrach.';return}
+    var opt=sel.options[sel.selectedIndex], name=opt.value?opt.text:'Twoja miejscowość';
+    kmOut.innerHTML='<strong>ok. '+zl(Math.round(km*2*1.5))+' zł</strong>'+esc(name)+': '+km.toLocaleString('pl-PL')+' km × 2 × 1,50 zł'+(opt.value&&opt.getAttribute('data-t')?', w drodze ok. '+opt.getAttribute('data-t'):'');
+    $$('.fdz-tick',ruler).forEach(function(b){b.classList.toggle('is-on',b.getAttribute('data-v')===sel.value)});
+  }
+  var n=0;
+  [].slice.call(sel.options).forEach(function(o){
+    if(!o.value) return;
+    /* 4 poziomy podpisów, żeby bliskie miejscowości na siebie nie nachodziły */
+    var lv=[0,2,1,3][n%4], L=[{t:0,h:72},{t:24,h:48},{t:58,h:52},{t:58,h:76}][lv], pc=Math.min(100,parseFloat(o.value)/MAX*100); n++;
+    var b=document.createElement('button'); b.type='button'; b.className='fdz-tick'+(lv>1?' down':'')+(pc>92?' end':''); b.setAttribute('data-v',o.value);
+    b.style.left=pc+'%'; b.style.top=L.t+'px'; b.style.setProperty('--h',L.h+'px');
+    b.innerHTML='<span>'+esc(o.text.replace(' (centrum)','').replace(' Mazowiecki',' Maz.'))+'</span>';
+    b.setAttribute('aria-label',o.text+', '+o.value.replace('.',',')+' km');
+    b.addEventListener('click',function(){sel.value=o.value;kmIn.value=o.value;calc()});
+    ruler.appendChild(b);
+  });
+  sel.addEventListener('change',function(){ if(sel.value){kmIn.value=sel.value} else {kmIn.value='';kmIn.focus()} calc()});
+  kmIn.addEventListener('input',function(){ if(sel.value&&kmIn.value!==sel.value){sel.value=''} calc()});
+  calc();
+
+  /* 4. Termin odbioru */
+  var prod=$('[data-fdz-prod]'), dOut=$('[data-fdz-dateout]');
+  function when(){
+    var o=prod.options[prod.selectedIndex], days=parseInt(o.value,10), url=o.getAttribute('data-url');
+    if(!days){dOut.innerHTML='<strong>Termin ustalamy indywidualnie</strong>Każdą wiatę i altanę projektujemy pod konkretne miejsce, więc termin i cenę podajemy po rozmowie. <a href="'+url+'">Zobacz realizacje</a>';return}
+    var d=new Date(); d.setDate(d.getDate()+days);
+    if(d.getDay()===0) d.setDate(d.getDate()+1); if(d.getDay()===6) d.setDate(d.getDate()+2);
+    dOut.innerHTML='<strong>ok. '+d.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})+'</strong>przy zamówieniu dzisiaj. <a href="'+url+'">Zobacz modele i ceny</a>';
+  }
+  prod.addEventListener('change',when); when();
+
+  load();
+})();
+</script>
