@@ -83,17 +83,27 @@ Biogram do profilu autora w WordPressie (Użytkownicy → Tadeusz Lach → „In
 - Strona główna: w bloku „Drobna architektura ogrodowa z drewna”, przy „Karmniki z gałęzi”.
 - Gdy powstanie podstrona `/budki-legowe-i-karmniki/`, podmienić link w sekcji zakupowej artykułu z `/kontakt/` na nią.
 
-## 7. Niespójności na stronie, które warto poprawić przy okazji
+## 7. Ujednolicenie danych na stronie (decyzje z 11.12.2026)
 
-Artykuł opiera się na danych z `/ornitolog/`. Przy porównaniu podstron wyszły 3 rozbieżności. W artykule ich unikam, ale dobrze je ujednolicić, bo AI i Google mogą cytować obie wersje:
+| Temat | Decyzja | Co zmienić na stronie |
+|---|---|---|
+| Gatunki z lęgami | **35** | Strona główna, sekcja „Ptasia ostoja w Fijałkowie”: „26 gatunków z lęgami na naszej działce” → **„35 gatunków z lęgami na naszej działce”** |
+| Dziennik | prowadzony do dziś; lęgi z lat **2018–2026** zostaną dopisane z zeszytu | `/ornitolog/`: uzupełnić tabele „Szpaki w Fijałkowie: liczba lęgów” i „Dziennik lęgów według gatunku” o lata 2018–2026. Do tego czasu napis „20 lat dziennika” na stronie głównej jest prawdziwy, ale tabele kończą się na 2017. |
+| Kierunek otworu budki | **wschód lub południowy wschód** | `/ornitolog/`, 3 miejsca (cytaty poniżej). Atlas `/ptaki-lasow-i-ogrodow/` już jest poprawny. Artykuł nr 1 jest już poprawiony. |
 
-1. **Liczba gatunków z lęgami:** `/ornitolog/` podaje **35**, strona główna **26**.
-2. **Długość dziennika:** strona główna pisze „20 lat dziennika”, a w `/ornitolog/` dane lęgów kończą się na 2017 r. Trzeba zdecydować, czy dziennik jest prowadzony do dziś.
-3. **Kierunek otworu budki:** `/ornitolog/` mówi „na wschód lub **północny** wschód”, `/ptaki-lasow-i-ogrodow/` „na wschód lub **południowy** wschód”. W artykule użyłem wersji z `/ornitolog/`, opartej na instrukcji Lasów Państwowych.
+Trzy zdania w `/ornitolog/` do podmiany („północny” → „południowy”):
+1. Wstęp: „Budkę wieszamy jesienią lub zimą na wysokości 2-5 m, otworem na wschód lub **północny** wschód, a stare gniazda usuwamy…”
+2. Sekcja budowy budki, punkt „Wysokość 2-5 m, otwór na wschód”: „Otwór kierujemy na wschód lub **północny** wschód, z dala od pełnego słońca i zachodnich deszczów.”
+3. FAQ „Na jakiej wysokości i w którą stronę wiesza się budkę?”: „Otwór kierujemy na wschód lub **północny** wschód, tak żeby budka nie stała w pełnym słońcu ani w ciągłym cieniu.”
+
+**Uwaga:** wstęp `/ornitolog/` mówi zaraz potem, że wymiary budek są „według Instrukcji ochrony lasu Lasów Państwowych”. To dotyczy wymiarów, nie kierunku, więc po zmianie kierunku nic tu nie trzeba poprawiać. Kierunek będzie Waszą praktyką z Fijałkowa.
+
+**Po dopisaniu lat 2018–2026:** sprawdzić, czy rekord szpaków (47 lęgów w 2017) nadal jest rekordem. Jeśli nie, poprawić liczbę w artykule nr 1 (akapit drugi), w `/ornitolog/` i na stronie głównej.
 
 ## 8. Lista kontrolna przed publikacją
 
 - [ ] Tadeusz akceptuje podpis i treść (pkt 4)
+- [ ] Zmiany z pkt 7 na stronie głównej i w `/ornitolog/`
 - [ ] Ceny aktualne: karmnik z brzozy od 149 zł, domkowy od 219 zł, budka dla sikor od 99 zł
 - [ ] 2–4 własne zdjęcia z altami (pkt 3)
 - [ ] Yoast: fraza, tytuł SEO, meta opis (pkt 2)
