@@ -36,7 +36,7 @@ W panelu OVH (Hosting → Kopie zapasowe) sprawdź, że jest kopia z dziś. Albo
 | Altany i wiaty | `altany-wiaty` | Altany, wiaty na samochód i drewutnie na indywidualne zamówienie: jak zaplanować, od czego zależy cena. |
 | Studnie | `studnie` | Obudowy i zabudowy studni kręgowych oraz studnie ozdobne z drewna: pomiar, daszek, ceny. |
 | Ptaki w ogrodzie | `ptaki` | Karmniki, budki lęgowe i dziennik ptaków z Fijałkowa prowadzony od 2006 roku. |
-| Drewno i pielęgnacja | `drewno` | Jak wybrać lite drewno, impregnować meble ogrodowe i przygotować je do zimy oraz sezonu. |
+| Narzędziownik | `narzedziownik` | Porady stolarskie i instrukcje „zrób to sam”: szlifowanie, impregnacja, odświeżanie drewna przed sezonem, dobór wkrętów i śrub, dokręcanie mebli ogrodowych. Z pracowni w Fijałkowie pod Przasnyszem. |
 | Zamawianie i dowóz | `zamawianie` | Jak zamówić mebel ogrodowy na wymiar, terminy wykonania i koszt dowozu na Mazowszu. |
 
 Potem: **Ustawienia → Publikowanie → Domyślna kategoria wpisów** = „Zamawianie i dowóz”.

@@ -162,7 +162,7 @@
   <div class="fdz-wrap">
     <div>
       <h1>Zeszyt Stolarza</h1>
-      <p class="fdz-lead">Poradnik z pracowni w Fijałkowie: ile co kosztuje, jakie wymiary się sprawdzają, jak drewno przetrwa zimę. Piszemy to, o co klienci pytają nas przez telefon.</p>
+      <p class="fdz-lead">Poradnik z pracowni w Fijałkowie: ile co kosztuje, jakie wymiary się sprawdzają, jak drewno przetrwa zimę i jak zrobić coś samemu. Piszemy to, o co klienci pytają nas przez telefon.</p>
       <p class="fdz-sign">Tadeusz Lach i rodzina, Fabryka Drewna pod Przasnyszem</p>
     </div>
     <svg class="fdz-sketch" viewBox="0 0 560 400" role="img" aria-labelledby="fdz-sk-t">
@@ -212,7 +212,7 @@
       <li><a class="fdz-tab" href="/poradnik/temat/altany-wiaty/" data-cat="altany-wiaty">Altany i wiaty</a></li>
       <li><a class="fdz-tab" href="/poradnik/temat/studnie/" data-cat="studnie">Studnie</a></li>
       <li><a class="fdz-tab" href="/poradnik/temat/ptaki/" data-cat="ptaki">Ptaki w ogrodzie</a></li>
-      <li><a class="fdz-tab" href="/poradnik/temat/drewno/" data-cat="drewno">Drewno i pielęgnacja</a></li>
+      <li><a class="fdz-tab" href="/poradnik/temat/narzedziownik/" data-cat="narzedziownik">Narzędziownik</a></li>
       <li><a class="fdz-tab" href="/poradnik/temat/zamawianie/" data-cat="zamawianie">Zamawianie i dowóz</a></li>
     </ul>
   </div>
@@ -244,13 +244,14 @@
           </a>
         </li>
       </ol>
-      <p class="fdz-empty" data-fdz-empty hidden>Nic nie pasuje do tego wyszukiwania. <button type="button" data-fdz-reset>Pokaż wszystkie wpisy</button></p>
+      <p class="fdz-empty" data-fdz-empty hidden><span data-fdz-empty-txt>Nic nie pasuje do tego wyszukiwania.</span> <button type="button" data-fdz-reset>Pokaż wszystkie wpisy</button></p>
 
       <h2 class="fdz-soon-head">Następne strony zeszytu</h2>
       <ol class="fdz-index" data-fdz-soon>
+        <li class="fdz-row is-soon" data-slug="budka-legowa-dla-sikory-bogatki-zrob-to-sam" data-cat="narzedziownik"><a aria-disabled="true"><span class="fdz-num"></span><span class="fdz-thumb"></span><span><span class="fdz-line"><span class="fdz-title">Budka lęgowa dla sikory bogatki: zrób to sam</span><span class="fdz-dots"></span><span class="fdz-min">wkrótce</span></span><span class="fdz-sub">Narzędziownik</span></span></a></li>
         <li class="fdz-row is-soon" data-slug="ile-kosztuje-drewniany-plac-zabaw" data-cat="place-zabaw"><a aria-disabled="true"><span class="fdz-num"></span><span class="fdz-thumb"></span><span><span class="fdz-line"><span class="fdz-title">Ile kosztuje drewniany plac zabaw do ogrodu? Ceny modułów i przykładowe zestawy</span><span class="fdz-dots"></span><span class="fdz-min">8 stycznia</span></span><span class="fdz-sub">Domki i place zabaw</span></span></a></li>
         <li class="fdz-row is-soon" data-slug="hustawka-ogrodowa-z-bali-wymiary" data-cat="hustawki"><a aria-disabled="true"><span class="fdz-num"></span><span class="fdz-thumb"></span><span><span class="fdz-line"><span class="fdz-title">Huśtawka ogrodowa z bali dla dorosłych: wymiary, sosna czy dąb, z daszkiem czy bez</span><span class="fdz-dots"></span><span class="fdz-min">15 stycznia</span></span><span class="fdz-sub">Huśtawki</span></span></a></li>
-        <li class="fdz-row is-soon" data-slug="meble-ogrodowe-z-drewna-producent-czy-market" data-cat="drewno"><a aria-disabled="true"><span class="fdz-num"></span><span class="fdz-thumb"></span><span><span class="fdz-line"><span class="fdz-title">Meble ogrodowe z litego drewna od producenta czy z marketu?</span><span class="fdz-dots"></span><span class="fdz-min">22 stycznia</span></span><span class="fdz-sub">Drewno i pielęgnacja</span></span></a></li>
+        <li class="fdz-row is-soon" data-slug="meble-ogrodowe-z-drewna-producent-czy-market" data-cat="zamawianie"><a aria-disabled="true"><span class="fdz-num"></span><span class="fdz-thumb"></span><span><span class="fdz-line"><span class="fdz-title">Meble ogrodowe z litego drewna od producenta czy z marketu?</span><span class="fdz-dots"></span><span class="fdz-min">22 stycznia</span></span><span class="fdz-sub">Zamawianie i dowóz</span></span></a></li>
         <li class="fdz-row is-soon" data-slug="stol-ogrodowy-z-lawkami-wymiary" data-cat="stoly"><a aria-disabled="true"><span class="fdz-num"></span><span class="fdz-thumb"></span><span><span class="fdz-line"><span class="fdz-title">Stół ogrodowy z ławkami dla 6, 8 czy 10 osób? Jak dobrać wymiary</span><span class="fdz-dots"></span><span class="fdz-min">29 stycznia</span></span><span class="fdz-sub">Stoły i zestawy biesiadne</span></span></a></li>
       </ol>
     </section>
@@ -362,7 +363,7 @@
   var root=document.getElementById('zeszyt'); if(!root) return;
   var $=function(s,c){return (c||root).querySelector(s)}, $$=function(s,c){return [].slice.call((c||root).querySelectorAll(s))};
   var API=(window.FDZ_API||'/wp-json/wp/v2/');
-  var CATS={'place-zabaw':'Domki i place zabaw','hustawki':'Huśtawki','stoly':'Stoły i zestawy biesiadne','altany-wiaty':'Altany i wiaty','studnie':'Studnie','ptaki':'Ptaki w ogrodzie','drewno':'Drewno i pielęgnacja','zamawianie':'Zamawianie i dowóz'};
+  var CATS={'place-zabaw':'Domki i place zabaw','hustawki':'Huśtawki','stoly':'Stoły i zestawy biesiadne','altany-wiaty':'Altany i wiaty','studnie':'Studnie','ptaki':'Ptaki w ogrodzie','narzedziownik':'Narzędziownik','zamawianie':'Zamawianie i dowóz'};
   var list=$('[data-fdz-static]'), soon=$('[data-fdz-soon]'), feat=$('[data-fdz-feature]'), q=$('[data-fdz-q]'), cnt=$('[data-fdz-count]'), empty=$('[data-fdz-empty]');
   var state={cat:'',q:''};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -418,6 +419,7 @@
     $$('.fdz-row',soon).forEach(function(li){li.hidden=!!state.q||(state.cat&&li.getAttribute('data-cat')!==state.cat)});
     feat.hidden=!!(state.cat||state.q);
     empty.hidden=shown>0;
+    var et=$('[data-fdz-empty-txt]',empty); if(et) et.textContent=state.q?'Nic nie pasuje do tego wyszukiwania.':'W tym dziale nie ma jeszcze opublikowanych wpisów. Zapowiedzi są poniżej.';
     cnt.textContent=shown===1?'1 wpis':(shown+' '+((shown%10>=2&&shown%10<=4&&(shown%100<10||shown%100>=20))?'wpisy':'wpisów'));
   }
   $$('.fdz-tab').forEach(function(a){

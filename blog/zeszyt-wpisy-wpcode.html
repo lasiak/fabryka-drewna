@@ -116,7 +116,7 @@ body.category article.post .post-img-wrap img{border-radius:4px}
     'altany-wiaty':['Altany i wiaty','/drewniane-wiaty-i-drewutnie/','Zobacz realizacje altan, wiat i drewutni','https://fabryka-drewna.pl/wp-content/uploads/2017/03/altana_fabryka-drewna-1024x576.jpg'],
     'studnie':['Studnie','/obudowy-studni/','Zobacz obudowy studni, od 899 zł','https://fabryka-drewna.pl/wp-content/uploads/2026/12/obudowa-studni-drewniana-z-daszkiem-768x432.jpg'],
     'ptaki':['Ptaki w ogrodzie','/ornitolog/','Zajrzyj do Kącika Ornitologa i zamów karmnik lub budkę','https://fabryka-drewna.pl/wp-content/uploads/2026/12/karmnik-dla-ptakow-z-galezi-brzozy.jpg'],
-    'drewno':['Drewno i pielęgnacja','/','Zobacz meble ogrodowe z litego drewna sosnowego','https://fabryka-drewna.pl/wp-content/uploads/2016/03/hustawka_ogrodowa_26.jpg'],
+    'narzedziownik':['Narzędziownik','/kontakt/','Wolisz gotowy mebel z naszej pracowni? Zapytaj o wycenę','https://fabryka-drewna.pl/wp-content/uploads/2016/03/hustawka_ogrodowa_26.jpg'],
     'zamawianie':['Zamawianie i dowóz','/kontakt/','Zapytaj o wycenę i termin dowozu','https://fabryka-drewna.pl/wp-content/uploads/2016/03/plac_zabaw_02-1024x768.jpg']
   };
   function el(tag,attrs,html){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e}
@@ -139,6 +139,9 @@ body.category article.post .post-img-wrap img{border-radius:4px}
   var art=document.querySelector('article.post'), content=art&&art.querySelector('.entry-content'); if(!content) return;
   var slug=((art.className.match(/category-([a-z0-9-]+)/g)||[]).map(function(c){return c.slice(9)}).filter(function(s){return CATS[s]})[0])||'';
   var info=CATS[slug];
+  // wpis może podać własny kafel końcowy: <span hidden data-fdz-cta data-href="..." data-text="..." data-img="..."></span>
+  var own=content.querySelector('[data-fdz-cta]');
+  if(own&&info) info=[info[0],own.getAttribute('data-href')||info[1],own.getAttribute('data-text')||info[2],own.getAttribute('data-img')||info[3]];
 
   // okruszki nad tytułem
   var head=art.querySelector('.entry-header');

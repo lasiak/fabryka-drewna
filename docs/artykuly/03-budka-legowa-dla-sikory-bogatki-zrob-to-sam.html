@@ -1,0 +1,326 @@
+<!--
+  ZESZYT STOLARZA, Narzędziownik, „Zrób to sam” nr 1
+  Do wklejenia w WordPress: Wpisy → Dodaj nowy → menu „⋮” → Edytor kodu (albo blok „Własny HTML”).
+  Tytuł wpisu (H1) wpisz w pole tytułu WordPressa, NIE wklejaj go tutaj drugi raz:
+  Budka lęgowa dla sikory bogatki: zrób to sam. Wymiary, rozkrój deski i montaż krok po kroku
+  Ustawienia SEO (Yoast), kategoria i dane strukturalne: zobacz plik 03-budka-legowa-dla-sikory-bogatki-zrob-to-sam.md
+  Rysunki są wbudowane w kod (SVG): nie trzeba nic wgrywać do biblioteki mediów.
+-->
+
+<style id="zeszyt-rys-css">
+.zeszyt-rys{margin:1.8em 0;background-color:#FBFAF6;background-image:linear-gradient(rgba(79,111,82,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(79,111,82,.12) 1px,transparent 1px);background-size:20px 20px;border:1px solid rgba(31,61,43,.15);border-radius:6px;padding:14px 14px 10px}
+.zeszyt-rys .rys-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.zeszyt-rys svg{display:block;width:100%;height:auto}
+@media (max-width:760px){.zeszyt-rys .rys-a svg{min-width:560px}.zeszyt-rys .rys-b svg{min-width:860px}}
+.zeszyt-rys figcaption{font:italic 400 15px/1.45 'Fraunces',Georgia,serif;color:#4F6F52;margin-top:8px}
+.zeszyt-rys .g{fill:none;stroke:#3F3F3B;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.zeszyt-rys .g2{fill:none;stroke:#3F3F3B;stroke-width:1;stroke-dasharray:6 4}
+.zeszyt-rys .w{fill:rgba(139,94,60,.08)}
+.zeszyt-rys .r{fill:none;stroke:#B0442F;stroke-width:1}
+.zeszyt-rys .rt{font:italic 500 13px 'Fraunces',Georgia,serif;fill:#B0442F}
+.zeszyt-rys .t{font:italic 400 13px 'Fraunces',Georgia,serif;fill:#3F3F3B}
+.zeszyt-rys .h{font:600 15px 'Fraunces',Georgia,serif;fill:#1F3D2B}
+.zeszyt-rys .od{fill:url(#zr-kreski)}
+.zeszyt-kroki{counter-reset:krok;list-style:none !important;margin:0 0 1.2em !important;padding:0 !important}
+.zeszyt-kroki > li{counter-increment:krok;position:relative;padding:0 0 0 52px !important;margin:0 0 1.1em !important}
+.zeszyt-kroki > li::before{content:counter(krok);position:absolute;left:0;top:-2px;width:36px;height:36px;border:1.5px solid #3F3F3B;border-radius:50%;display:grid;place-items:center;font:italic 600 18px 'Fraunces',Georgia,serif;color:#1F3D2B;background:#FBFAF6}
+@media (max-width:600px){.zeszyt-rys .rys-scroll::after{content:"przesuń rysunek w bok";display:block;font:400 12px 'Work Sans',Arial,sans-serif;color:#4F6F52;margin-top:4px}}
+</style>
+
+<span hidden data-fdz-cta data-href="https://fabryka-drewna.pl/ornitolog/" data-text="Wolisz gotową budkę? Budka dla sikory bogatki od 99 zł" data-img="https://fabryka-drewna.pl/wp-content/uploads/2026/12/budka-legowa-mocowanie-na-pasach.jpg"></span>
+
+<p class="zeszyt-meta"><strong>Zeszyt Stolarza, Narzędziownik</strong>, Tadeusz Lach, stolarz z Fijałkowa</p>
+
+<p><strong>Budka lęgowa dla sikory bogatki (typ A według „Instrukcji ochrony lasu”) ma otwór 33 mm, dno 11 × 11 cm wewnątrz i 21 cm od otworu do dna. Zrobisz ją z 1,5 m deski 150 × 20 mm, na wkręty. Wieszaj ją jesienią lub zimą, 2–5 m nad ziemią, otworem na wschód lub południowy wschód.</strong></p>
+
+<p>Fabryka Drewna to rodzinna pracownia z Fijałkowa pod Przasnyszem (Mazowsze). Na co dzień robimy meble ogrodowe, a od lat także <a href="https://fabryka-drewna.pl/ornitolog/">budki lęgowe i karmniki</a>, które wieszamy na własnej działce. Ten wpis otwiera w Zeszycie dział „Narzędziownik”: porady o obróbce drewna i instrukcje „zrób to sam”. Na początek budka dla bogatki, bo to najczęściej zasiedlana budka w ogrodzie i sadzie. Rysunki są w skali, z wymiarami w milimetrach, tak jak rysujemy je w pracowni.</p>
+
+<h2>Wymiary budki dla sikory bogatki</h2>
+
+<p>O tym, kto zamieszka w budce, decyduje przede wszystkim średnica otworu. Otwór 33 mm (w praktyce 32–34 mm) wpuści bogatkę, mazurka i wróbla, a zatrzyma szpaka i większe ptaki. Pozostałe wymiary bierzemy z tabeli 30 „Instrukcji ochrony lasu” Lasów Państwowych, według której budki wieszają leśnicy w całej Polsce.</p>
+
+<table>
+  <thead>
+    <tr><th>Wymiar</th><th>Wartość</th><th>Dlaczego tak</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Otwór wlotowy</td><td>33 mm (32–34 mm)</td><td>wpuszcza bogatkę, zatrzymuje większe gatunki</td></tr>
+    <tr><td>Dno wewnątrz</td><td>110 × 110 mm</td><td>miejsce na gniazdo i lęg</td></tr>
+    <tr><td>Od dolnej krawędzi otworu do dna</td><td>210 mm</td><td>łapa kuny czy kota nie sięgnie gniazda</td></tr>
+    <tr><td>Grubość deski</td><td>ok. 20 mm</td><td>deska trzyma ciepło zimą i chłód latem</td></tr>
+    <tr><td>Wysunięcie daszka nad otwór</td><td>ok. 50 mm</td><td>osłania wlot przed deszczem</td></tr>
+  </tbody>
+</table>
+
+<figure class="zeszyt-rys">
+<div class="rys-scroll rys-a">
+<svg viewBox="0 -50 580 520" role="img" aria-labelledby="zr1-t zr1-d">
+  <title id="zr1-t">Rysunek 1: budka lęgowa dla sikory bogatki, widok z przodu i widok z boku z wymiarami</title>
+  <desc id="zr1-d">Widok z przodu: szerokość budki 150 mm, daszek 200 mm, otwór o średnicy 33 mm, środek otworu 247 mm nad dolną krawędzią. Widok z boku: głębokość 150 mm, przód 290 mm, tył 330 mm, 210 mm od otworu do dna, daszek wysunięty 50 mm, listwa montażowa 450 mm z tyłu.</desc>
+  <defs>
+    <filter id="zr-olowek1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+    <marker id="zr-g1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 9 L9 1" stroke="#B0442F" stroke-width="1.4"/></marker>
+  </defs>
+  <text class="h" x="40" y="-28">Widok z przodu</text>
+  <text class="h" x="300" y="-28">Widok z boku</text>
+  <g filter="url(#zr-olowek1)">
+    <!-- PRZÓD -->
+    <rect class="g w" x="80" y="95" width="110" height="285"/>
+    <rect class="g w" x="60" y="90" width="20" height="290"/>
+    <rect class="g w" x="190" y="90" width="20" height="290"/>
+    <rect class="g w" x="35" y="82" width="200" height="21"/>
+    <circle class="g" cx="135" cy="133.5" r="16.5"/>
+    <path class="g2" d="M135 110 V157 M112 133.5 H158"/>
+    <path class="g2" d="M80 360 H190"/>
+    <circle class="g" cx="70" cy="110" r="2.2"/><circle class="g" cx="200" cy="110" r="2.2"/>
+    <circle class="g" cx="70" cy="362" r="2.2"/>
+    <!-- BOK -->
+    <polygon class="g w" points="330,380 480,380 480,50 330,90"/>
+    <polygon class="g w" points="280,103.3 483,49.2 483,28.5 280,82.6"/>
+    <rect class="g w" x="480" y="-10" width="20" height="450"/>
+    <path class="g2" d="M350 380 V95 M460 380 V50 M350 360 H460"/>
+    <path class="g2" d="M330 117 H350 M330 150 H350"/>
+    <circle class="g" cx="340" cy="110" r="2.2"/>
+  </g>
+  <!-- wymiary (czerwony ołówek) -->
+  <g class="r">
+    <path d="M60 400 H210" marker-start="url(#zr-g1)" marker-end="url(#zr-g1)"/><path d="M60 384 V406 M210 384 V406"/>
+    <path d="M35 58 H235" marker-start="url(#zr-g1)" marker-end="url(#zr-g1)"/><path d="M35 78 V52 M235 78 V52"/>
+    <path d="M30 380 V133.5" marker-start="url(#zr-g1)" marker-end="url(#zr-g1)"/><path d="M26 133.5 H118 M26 380 H56"/>
+    <path d="M152 121 L180 150 H222"/>
+    <path d="M330 400 H480" marker-start="url(#zr-g1)" marker-end="url(#zr-g1)"/><path d="M330 384 V406 M480 384 V406"/>
+    <path d="M530 380 V50" marker-start="url(#zr-g1)" marker-end="url(#zr-g1)"/><path d="M504 50 H536 M504 380 H536"/>
+    <path d="M405 360 V150" marker-start="url(#zr-g1)" marker-end="url(#zr-g1)"/><path d="M352 150 H412"/>
+    <path d="M280 70 V60 H330 V70" />
+    <path d="M555 440 V-10" marker-start="url(#zr-g1)" marker-end="url(#zr-g1)"/><path d="M502 440 H560 M502 -10 H560"/>
+  </g>
+  <g>
+    <text class="rt" x="135" y="420" text-anchor="middle">150</text>
+    <text class="rt" x="135" y="50" text-anchor="middle">daszek 200</text>
+    <text class="rt" x="22" y="260" text-anchor="middle" transform="rotate(-90 22 260)">247 do środka otworu</text>
+    <text class="rt" x="184" y="146">ø 33</text>
+    <text class="rt" x="405" y="420" text-anchor="middle">150</text>
+    <text class="rt" x="522" y="215" text-anchor="middle" transform="rotate(-90 522 215)">tył 330</text>
+    <text class="rt" x="398" y="255" text-anchor="middle" transform="rotate(-90 398 255)">210 do dna</text>
+    <text class="rt" x="305" y="54" text-anchor="middle">50</text>
+    <text class="rt" x="568" y="215" text-anchor="middle" transform="rotate(-90 568 215)">listwa 450</text>
+    <text class="t" x="96" y="452">wkręty-osie przodu i blokada</text>
+    <text class="t" x="96" y="468">(kółka przy krawędziach)</text>
+    <text class="t" x="300" y="452">linie przerywane: dno, przód, tył</text>
+    <text class="t" x="300" y="468">i otwór schowane za bokiem</text>
+  </g>
+</svg>
+</div>
+<figcaption>Rys. 1. Budka typu A dla sikory bogatki. Wymiary w milimetrach, deska 20 mm. Czerwonym ołówkiem zaznaczone wymiary, które sprawdzasz miarką.</figcaption>
+</figure>
+
+<h2>Materiały i narzędzia</h2>
+
+<table>
+  <thead>
+    <tr><th>Co</th><th>Ile</th><th>Uwagi</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Deska sosnowa lub świerkowa 150 × 20 mm</td><td>ok. 1,5 m</td><td>lite drewno, nie sklejka; od środka najlepiej nieheblowana, szorstka</td></tr>
+    <tr><td>Kawałek deski 200 × 20 mm na daszek</td><td>210 mm</td><td>albo deska 150 mm, wtedy daszek bez wysunięcia na boki</td></tr>
+    <tr><td>Listwa montażowa 40 × 20 mm</td><td>450 mm</td><td>do zawieszenia budki</td></tr>
+    <tr><td>Wkręty do drewna ocynkowane 4 × 40 mm</td><td>ok. 20 szt.</td><td>do skręcenia skrzynki, daszka i osi przodu</td></tr>
+    <tr><td>Wkręty ocynkowane 3,5 × 35 mm</td><td>3 szt.</td><td>listwa do tylnej ścianki; nie przebiją się do środka</td></tr>
+    <tr><td>Impregnat bezpieczny dla zwierząt</td><td>niewiele</td><td>tylko na zewnątrz</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Narzędzia:</strong> ołówek stolarski, miarka, kątownik, piła (do cięcia wzdłuż deski przyda się piła stołowa albo docięcie w składzie drewna), wiertarka lub wkrętarka, wiertło 3 mm do nawiercania pod wkręty, wiertło 5 mm, wiertło puszkowe lub Forstnera 32–34 mm, papier ścierny.</p>
+
+<h2>Rozkrój: jak przyciąć elementy z jednej deski</h2>
+
+<p>Wszystkie ścianki i dno wytniesz z jednego kawałka deski 150 × 20 mm. Dwa boki budki mają kształt trapezu (przód 290 mm, tył 330 mm). Jeśli drugi bok obrócisz, oba wyjdą z 620 mm deski i jednym skośnym cięciem. Tak oszczędzamy drewno w pracowni.</p>
+
+<figure class="zeszyt-rys">
+<div class="rys-scroll rys-b">
+<svg viewBox="0 0 1560 330" role="img" aria-labelledby="zr2-t zr2-d">
+  <title id="zr2-t">Rysunek 2: rozkrój deski 150 na 20 mm na elementy budki lęgowej</title>
+  <desc id="zr2-d">Na desce o długości 1500 mm rozrysowane: dwa boki-trapezy 290 i 330 mm obrócone względem siebie, tył 330 na 110 mm, przód 285 na 110 mm, dno 110 na 110 mm. Paski 40 mm po docięciu do szerokości 110 mm to odpad.</desc>
+  <defs>
+    <filter id="zr-olowek2" x="-2%" y="-10%" width="104%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+    <pattern id="zr-kreski" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V12" stroke="#3F3F3B" stroke-width="1" opacity=".45"/></pattern>
+    <marker id="zr-g2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 9 L9 1" stroke="#B0442F" stroke-width="1.4"/></marker>
+  </defs>
+  <g filter="url(#zr-olowek2)">
+    <rect class="g" x="20" y="60" width="1500" height="150" style="stroke-width:2.4"/>
+    <polygon class="g w" points="20,60 310,60 350,210 20,210"/>
+    <polygon class="g w" points="310,60 640,60 640,210 350,210"/>
+    <rect class="g w" x="643" y="60" width="330" height="110"/>
+    <rect class="od" x="643" y="170" width="330" height="40"/>
+    <rect class="g w" x="976" y="60" width="285" height="110"/>
+    <rect class="od" x="976" y="170" width="285" height="40"/>
+    <rect class="g w" x="1264" y="60" width="110" height="110"/>
+    <rect class="od" x="1264" y="170" width="110" height="40"/>
+    <rect class="od" x="1377" y="60" width="143" height="150"/>
+    <path class="g" d="M643 170 H1374"/>
+  </g>
+  <g>
+    <text class="t" x="150" y="145" text-anchor="middle" style="font-size:30px">bok</text>
+    <text class="t" x="490" y="145" text-anchor="middle" style="font-size:30px">bok</text>
+    <text class="t" x="808" y="125" text-anchor="middle" style="font-size:30px">tył</text>
+    <text class="t" x="1118" y="125" text-anchor="middle" style="font-size:30px">przód</text>
+    <text class="t" x="1319" y="125" text-anchor="middle" style="font-size:30px">dno</text>
+    <text class="t" x="1448" y="140" text-anchor="middle" style="font-size:26px">zapas</text>
+    <text class="t" x="1010" y="315" text-anchor="middle" style="font-size:24px">kreskowane: odpad (pasek 40 mm po docięciu na szerokość 110 mm)</text>
+  </g>
+  <g class="r" style="stroke-width:1.6">
+    <path d="M20 32 H310" marker-start="url(#zr-g2)" marker-end="url(#zr-g2)"/>
+    <path d="M310 32 H640" marker-start="url(#zr-g2)" marker-end="url(#zr-g2)"/>
+    <path d="M643 32 H973" marker-start="url(#zr-g2)" marker-end="url(#zr-g2)"/>
+    <path d="M976 32 H1261" marker-start="url(#zr-g2)" marker-end="url(#zr-g2)"/>
+    <path d="M1264 32 H1374" marker-start="url(#zr-g2)" marker-end="url(#zr-g2)"/>
+    <path d="M20 245 H350" marker-start="url(#zr-g2)" marker-end="url(#zr-g2)"/>
+    <path d="M350 245 H640" marker-start="url(#zr-g2)" marker-end="url(#zr-g2)"/>
+    <path d="M20 280 H1520" marker-start="url(#zr-g2)" marker-end="url(#zr-g2)"/>
+    <path d="M1545 60 V210" marker-start="url(#zr-g2)" marker-end="url(#zr-g2)"/>
+  </g>
+  <g>
+    <text class="rt" x="165" y="24" text-anchor="middle" style="font-size:24px">290</text>
+    <text class="rt" x="475" y="24" text-anchor="middle" style="font-size:24px">330</text>
+    <text class="rt" x="808" y="24" text-anchor="middle" style="font-size:24px">330 × 110</text>
+    <text class="rt" x="1118" y="24" text-anchor="middle" style="font-size:24px">285 × 110</text>
+    <text class="rt" x="1319" y="24" text-anchor="middle" style="font-size:24px">110 × 110</text>
+    <text class="rt" x="185" y="238" text-anchor="middle" style="font-size:24px">330</text>
+    <text class="rt" x="495" y="238" text-anchor="middle" style="font-size:24px">290</text>
+    <text class="rt" x="1180" y="273" text-anchor="middle" style="font-size:24px">deska 1500 × 150 × 20</text>
+    <text class="rt" x="1538" y="135" text-anchor="middle" style="font-size:24px" transform="rotate(-90 1538 135)">150</text>
+  </g>
+</svg>
+</div>
+<figcaption>Rys. 2. Rozkrój deski 150 × 20 mm. Przy każdym cięciu dolicz ok. 3 mm na rzaz piły. Daszek 210 × 200 mm i listwę montażową tniesz osobno.</figcaption>
+</figure>
+
+<table>
+  <thead>
+    <tr><th>Element</th><th>Sztuk</th><th>Wymiar (mm)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Bok (trapez)</td><td>2</td><td>150 szerokości, 290 z przodu, 330 z tyłu</td></tr>
+    <tr><td>Tył</td><td>1</td><td>330 × 110</td></tr>
+    <tr><td>Przód (otwierany)</td><td>1</td><td>285 × 110</td></tr>
+    <tr><td>Dno</td><td>1</td><td>110 × 110</td></tr>
+    <tr><td>Daszek</td><td>1</td><td>210 × 200</td></tr>
+    <tr><td>Listwa montażowa</td><td>1</td><td>450 × 40</td></tr>
+  </tbody>
+</table>
+
+<h2>Przód i dno: otwory, nacięcia, odpływ</h2>
+
+<figure class="zeszyt-rys">
+<div class="rys-scroll rys-a">
+<svg viewBox="0 0 580 380" role="img" aria-labelledby="zr3-t zr3-d">
+  <title id="zr3-t">Rysunek 3: przednia ścianka od środka i dno budki</title>
+  <desc id="zr3-d">Przednia ścianka 110 na 285 mm z otworem 33 mm, środek otworu 55 mm od boku i 247 mm od dołu. Pod otworem od środka poziome nacięcia piłą. Osie obrotu 15 mm od górnej krawędzi, blokada 20 mm od dołu. Dno 110 na 110 mm z czterema otworami 5 mm.</desc>
+  <defs>
+    <filter id="zr-olowek3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+    <marker id="zr-g3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 9 L9 1" stroke="#B0442F" stroke-width="1.4"/></marker>
+  </defs>
+  <text class="h" x="60" y="22">Przód, widok od środka</text>
+  <text class="h" x="360" y="22">Dno, widok z góry</text>
+  <g filter="url(#zr-olowek3)">
+    <rect class="g w" x="100" y="45" width="110" height="285"/>
+    <circle class="g" cx="155" cy="83" r="16.5"/>
+    <path class="g" d="M115 120 H195 M115 134 H195 M115 148 H195 M115 162 H195 M115 176 H195 M115 190 H195 M115 204 H195"/>
+    <circle class="g" cx="100" cy="60" r="3"/><circle class="g" cx="210" cy="60" r="3"/>
+    <circle class="g" cx="100" cy="310" r="3"/>
+    <rect class="g w" x="380" y="120" width="110" height="110"/>
+    <circle class="g" cx="405" cy="145" r="2.5"/><circle class="g" cx="465" cy="145" r="2.5"/>
+    <circle class="g" cx="405" cy="205" r="2.5"/><circle class="g" cx="465" cy="205" r="2.5"/>
+  </g>
+  <g class="r">
+    <path d="M100 350 H210" marker-start="url(#zr-g3)" marker-end="url(#zr-g3)"/>
+    <path d="M70 330 V83" marker-start="url(#zr-g3)" marker-end="url(#zr-g3)"/><path d="M66 83 H138 M66 330 H96"/>
+    <path d="M240 45 V60" /><path d="M214 45 H246 M214 60 H246"/>
+    <path d="M240 310 V330"/><path d="M214 310 H246 M214 330 H246"/>
+    <path d="M380 250 H490" marker-start="url(#zr-g3)" marker-end="url(#zr-g3)"/>
+    <path d="M510 120 V230" marker-start="url(#zr-g3)" marker-end="url(#zr-g3)"/>
+    <path d="M200 100 L240 118"/>
+  </g>
+  <g>
+    <text class="rt" x="155" y="370" text-anchor="middle">110</text>
+    <text class="rt" x="60" y="210" text-anchor="middle" transform="rotate(-90 60 210)">247 od dołu</text>
+    <text class="rt" x="252" y="57">oś obrotu: 15</text>
+    <text class="rt" x="252" y="325">blokada: 20</text>
+    <text class="rt" x="244" y="126">nacięcia piłą,</text>
+    <text class="rt" x="244" y="142">ok. 2 mm głęb.</text>
+    <text class="rt" x="435" y="270" text-anchor="middle">110</text>
+    <text class="rt" x="524" y="180" text-anchor="middle" transform="rotate(-90 524 180)">110</text>
+    <text class="t" x="372" y="300">4 otwory ø 5 mm</text>
+    <text class="t" x="372" y="316">na odpływ wody</text>
+  </g>
+</svg>
+</div>
+<figcaption>Rys. 3. Przednia ścianka od środka i dno. Otwór wiercisz na środku szerokości, 55 mm od boku.</figcaption>
+</figure>
+
+<h2>Montaż krok po kroku</h2>
+
+<ol class="zeszyt-kroki">
+  <li><strong>Rozrysuj i przytnij.</strong> Odrysuj elementy ołówkiem według rys. 2 i sprawdź kątownikiem, czy krawędzie są pod kątem prostym. Tył, przód i dno docinasz wzdłuż deski na szerokość 110 mm. Ostre krawędzie przeszlifuj papierem.</li>
+  <li><strong>Wywierć otwór wlotowy.</strong> W przedniej ściance zaznacz środek otworu: 55 mm od boku i 247 mm od dolnej krawędzi. Wierć wiertłem 32–34 mm do połowy grubości, potem dokończ z drugiej strony, żeby drewno się nie wyszczerbiło. Krawędź otworu wygładź papierem.</li>
+  <li><strong>Natnij wnętrze pod otworem.</strong> Od środka przedniej ścianki zrób piłą kilka poziomych nacięć na głębokość około 2 mm, od otworu w dół. Po nich młode wspinają się do wylotu. Patyczka pod otworem od zewnątrz nie dajemy: ptakom nie jest potrzebny, a ułatwia sroce i kunie dostęp do piskląt.</li>
+  <li><strong>Wywierć odpływ w dnie.</strong> Cztery otwory 5 mm, po jednym w każdym rogu, około 25 mm od krawędzi.</li>
+  <li><strong>Skręć tył z bokami.</strong> Tył wstaw między boki, tak żeby jego górna krawędź zrównała się z wyższą, tylną krawędzią boków. Przykręć przez boki wkrętami 4 × 40, po 3 z każdej strony. Przed każdym wkrętem nawierć otwór 3 mm: deska przy krawędzi łatwo pęka.</li>
+  <li><strong>Wstaw dno.</strong> Dno wsuń między boki, do tyłu, równo z dolnymi krawędziami. Przykręć przez boki (po 2 wkręty) i przez tył (1 wkręt).</li>
+  <li><strong>Zamontuj otwierany przód.</strong> Przód wstaw między boki, przed dnem, równo z dolną krawędzią. Pod daszkiem zostanie szczelina 5 mm na przewiew. Wkręć z obu boków po jednym wkręcie 15 mm poniżej górnej krawędzi przodu: to oś, na której przód się uchyla. Trzeci wkręt, 20 mm od dołu przez jeden z boków, blokuje przód. Po jego wykręceniu przód odchyla się dołem i budkę można wyczyścić.</li>
+  <li><strong>Przykręć daszek.</strong> Połóż daszek na skośnych krawędziach boków, równo z tyłem, tak żeby z przodu wystawał około 50 mm, a na boki po 25 mm. Przykręć 4 wkrętami do boków i tyłu.</li>
+  <li><strong>Przykręć listwę montażową.</strong> Listwę 450 mm przyłóż pionowo do tylnej ścianki, tak żeby wystawała po 60 mm u góry i u dołu. Przykręć 3 wkrętami 3,5 × 35 od strony listwy: nie przebiją się do wnętrza budki.</li>
+  <li><strong>Zaimpregnuj tylko z zewnątrz.</strong> Wnętrza i okolicy otworu nie malujemy ani nie impregnujemy. Z zewnątrz wystarczy impregnat bezpieczny dla zwierząt, nałożony kilka tygodni przed powieszeniem, żeby zdążył wywietrzeć.</li>
+</ol>
+
+<h2>Gdzie i kiedy powiesić budkę</h2>
+
+<ul>
+  <li><strong>Kiedy:</strong> jesienią lub zimą, najpóźniej do końca lutego. Zimą budka bywa dla ptaków schronieniem przed mrozem.</li>
+  <li><strong>Wysokość:</strong> w ogrodzie 2–5 m nad ziemią.</li>
+  <li><strong>Kierunek:</strong> otworem na wschód lub południowy wschód, z dala od pełnego słońca w południe i zachodnich deszczów.</li>
+  <li><strong>Pion:</strong> budka wisi pionowo albo lekko pochylona do przodu, nigdy do tyłu, bo deszcz wpadałby do otworu.</li>
+  <li><strong>Mocowanie:</strong> na drzewie zamiast gwoździ użyj taśmy albo drutu z podkładką założonych na listwę montażową. Co roku sprawdź, czy nie wrastają w korę. Na ścianie budynku wystarczą kołki i wkręty przez listwę.</li>
+  <li><strong>Wolny dolot:</strong> przed otworem nie może być gęstych gałęzi. Budkę wieszaj z dala od ścieżek, drzwi i karmnika.</li>
+</ul>
+
+<p>Raz w roku, od 16 października do końca lutego, wykręć wkręt blokujący, odchyl przód i usuń stare gniazdo. W starym materiale żyją pasożyty, a kolejne warstwy gniazd spłycają budkę i przybliżają pisklęta do otworu. Czyść w rękawiczkach, bez chemii.</p>
+
+<h2>Najczęstsze błędy przy budowie budki</h2>
+
+<ul>
+  <li><strong>Za duży otwór.</strong> Otwór większy niż 34 mm wpuści większy gatunek albo drapieżnika.</li>
+  <li><strong>Za płytko.</strong> Jeśli od otworu do dna jest mniej niż 17 cm, kot lub kuna sięgnie łapą gniazda.</li>
+  <li><strong>Sklejka, plastik albo metal.</strong> Cienkie materiały przegrzewają się na słońcu. Lita deska 2 cm trzyma ciepło zimą i chłód latem.</li>
+  <li><strong>Farba w środku.</strong> Wnętrze zostaje surowe, bez farby i impregnatu.</li>
+  <li><strong>Budka, której nie da się otworzyć.</strong> Bez czyszczenia po kilku latach będzie bezużyteczna.</li>
+</ul>
+
+<p><strong>Nie masz czasu albo narzędzi?</strong> W naszej pracowni robimy budki lęgowe z litego drewna, w wymiarach według instrukcji leśnej, z otwieraną ścianką do czyszczenia. Budka dla sikory bogatki (otwór 33 mm) albo dla modraszki (otwór 28 mm) kosztuje od 99 zł. Odbierzesz ją w Fijałkowie pod Przasnyszem albo dowieziemy ją razem z innym zamówieniem. Zamów: <a href="tel:+48660271250">660 271 250</a>, WhatsApp <a href="https://wa.me/48796626435">796 626 435</a>. Więcej o budkach dla innych gatunków znajdziesz w <a href="https://fabryka-drewna.pl/ornitolog/">Kąciku Ornitologa</a>, a o karmnikach we wpisie <a href="https://fabryka-drewna.pl/poradnik/karmnik-dla-ptakow-drewniany/">Karmnik drewniany czy budka lęgowa?</a></p>
+
+<h2>Najczęstsze pytania o budkę dla bogatki</h2>
+
+<h3>Jaki otwór ma budka dla sikory bogatki?</h3>
+<p>33 mm, w praktyce 32–34 mm. To budka typu A według „Instrukcji ochrony lasu” Lasów Państwowych. Taki sam otwór pasuje mazurkowi i wróblowi. Dla modraszki robi się mniejszy otwór, 26–28 mm.</p>
+
+<h3>Jakie wymiary ma budka lęgowa dla bogatki?</h3>
+<p>Dno wewnątrz 11 × 11 cm, od dolnej krawędzi otworu do dna 21 cm, deska o grubości około 2 cm. Według naszego rysunku budka ma z zewnątrz 15 cm szerokości, 15 cm głębokości i 29–33 cm wysokości, bez daszka.</p>
+
+<h3>Ile deski potrzeba na budkę lęgową?</h3>
+<p>Około 1,5 m deski 150 × 20 mm na boki, tył, przód i dno, do tego kawałek deski 200 mm szerokości na daszek i listwa montażowa 45 cm.</p>
+
+<h3>W którą stronę powiesić budkę dla sikor?</h3>
+<p>Otworem na wschód lub południowy wschód, na wysokości 2–5 m, pionowo albo lekko pochyloną do przodu. Przed otworem musi być wolny dolot.</p>
+
+<h3>Czy budkę lęgową można pomalować?</h3>
+<p>Tylko z zewnątrz, impregnatem bezpiecznym dla zwierząt, kilka tygodni przed powieszeniem. Wnętrza i okolicy otworu nie malujemy.</p>
+
+<h3>Czy przy otworze budki potrzebny jest patyczek?</h3>
+<p>Nie. Ptakom nie jest potrzebny, a ułatwia sroce i kunie dostęp do piskląt. Zamiast niego od środka pod otworem robi się nacięcia, po których młode wspinają się do wylotu.</p>
+
+<h2>Źródła</h2>
+<ul>
+  <li>Lasy Państwowe, „Instrukcja ochrony lasu”, cz. I, pkt 7.4 „Ochrona ptaków” i tabela 30, załącznik do Zarządzenia nr 57 Dyrektora Generalnego Lasów Państwowych z 22.11.2011 (wymiary budki typu A).</li>
+  <li>Fabryka Drewna, Kącik Ornitologa: zasady budowy, wieszania i czyszczenia budek lęgowych.</li>
+</ul>
+<p class="zeszyt-zdjecia"><small>Rysunki: Fabryka Drewna, Fijałkowo.</small></p>

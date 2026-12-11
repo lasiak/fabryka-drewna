@@ -103,7 +103,7 @@ Intencja: **T** = transakcyjna, **K** = komercyjna (porównanie przed zakupem), 
 - **Fraza główna:** meble ogrodowe drewniane producent
 - **Frazy poboczne:** meble ogrodowe z drewna litego · meble ogrodowe drewniane na zamówienie · sosna, akacja czy teak · meble ogrodowe drewniane wyprzedaż / OLX (jako kontekst porównania, bez nazw sklepów w tytule)
 - **Lokalnie:** producent mebli ogrodowych Mazowsze, Przasnysz
-- **Intencja:** K · **Strona docelowa:** `/` (+ linki do wszystkich kategorii)
+- **Intencja:** K · **Strona docelowa:** `/` (+ linki do wszystkich kategorii) · **Kategoria w Zeszycie:** Zamawianie i dowóz
 - **GEO:** lista kontrolna (grubość blatu min. 30 mm, łączenia skręcane bez kleju, impregnacja, gwarancja, dowóz w całości). Tabela gatunków drewna. Cechy innych gatunków tylko ogólnie i ze źródłem.
 - **Długość:** 1800–2200 słów · **Priorytet:** duża stawka (mnóstwo podpowiedzi dla marketów i OLX, zamienia porównujących w klientów)
 
@@ -193,9 +193,31 @@ Intencja: **T** = transakcyjna, **K** = komercyjna (porównanie przed zakupem), 
 - **Adres:** `/poradnik/jak-zabezpieczyc-drewniane-meble-ogrodowe/`
 - **Fraza główna:** jak zabezpieczyć drewniane meble ogrodowe na zimę
 - **Frazy poboczne:** impregnacja drewnianych mebli ogrodowych · konserwacja mebli ogrodowych · czym malować drewniane meble ogrodowe
-- **Intencja:** I (z wejściem w zakup) · **Strona docelowa:** wszystkie kategorie (sekcja „Meble, które łatwo utrzymać”)
+- **Intencja:** I (z wejściem w zakup) · **Strona docelowa:** wszystkie kategorie (sekcja „Meble, które łatwo utrzymać”) · **Kategoria w Zeszycie:** Narzędziownik
 - **GEO:** procedura krok po kroku (`HowTo`), impregnat Drewnochron w 4 kolorach, „drewno pracuje” (pęknięcia to nie wada). Kalendarz pielęgnacji na cały rok.
 - **Długość:** 1300–1600 słów · **Priorytet:** uzupełnienie, które buduje zaufanie i linki zewnętrzne
+
+---
+
+## 4a. Narzędziownik: porady stolarskie i „zrób to sam”
+
+Narzędziownik **zastępuje** kategorię „Drewno i pielęgnacja” (`drewno` → `narzedziownik`). Obie miałyby te same tematy (impregnacja, pielęgnacja, gatunki drewna), więc dwie kategorie dzieliłyby ruch i linki. Artykuł 12 trafia do Narzędziownika, a artykuł 3 (producent czy market) do „Zamawianie i dowóz”, bo dotyczy decyzji o zakupie.
+
+**Rola w lejku:** teksty informacyjne o dużym zasięgu (ludzie szukają „jak”, nie „kup”). Zbierają linki zewnętrzne i cytowania w AI, a każdy kończy się przyciskiem „wolisz gotowe z pracowni?” z linkiem do pasującej podstrony (znacznik `data-fdz-cta` w treści).
+
+**Format „zrób to sam”:** rysunki w stylu kreślarskim (kratka, ołówek, czerwone wymiary w mm) wbudowane w kod SVG, lista materiałów, rozkrój, numerowane kroki, FAQ. Wzorem jest N1 (budka dla bogatki).
+
+| Nr | Temat (propozycja) | Fraza główna (do sprawdzenia w Search Console / Plannerze) | Podstrona docelowa |
+|---|---|---|---|
+| N1 | Budka lęgowa dla sikory bogatki: zrób to sam (**napisany**) | budka lęgowa dla sikory | `/ornitolog/` |
+| N2 | Jak odświeżyć drewniane meble ogrodowe przed sezonem: mycie, szlifowanie, impregnat | jak odświeżyć meble ogrodowe drewniane | `/stoly-drewniane/`, `/hustawki-ogrodowe/` |
+| N3 | Szlifowanie drewna: jaki papier (granulacja), ręcznie czy szlifierką, kolejność | jaki papier do szlifowania drewna | wszystkie |
+| N4 | Impregnacja drewna na zewnątrz: kiedy, czym, ile warstw, w jakiej temperaturze | impregnacja drewna na zewnątrz | wszystkie |
+| N5 | Wkręty i śruby do drewna na zewnątrz: ocynk czy nierdzewka, długości, nawiercanie | wkręty do drewna na zewnątrz | wszystkie |
+| N6 | Dlaczego śruby w meblach ogrodowych się luzują i jak je dokręcać w sezonie (drewno pracuje przy zmianach temperatury i wilgotności) | luzujące się śruby meble ogrodowe | `/hustawki-ogrodowe/`, `/domki-dla-dzieci/` |
+| N7 | Zrób to sam: budka dla modraszki / karmnik (kolejne rysunki tej samej serii) | budka dla modraszki wymiary | `/ornitolog/` |
+
+Artykuł 12 i N2 mają podobny temat. Rozdziel je: 12 = zima i zabezpieczenie, N2 = wiosenne odświeżanie. Każdy linkuje do drugiego. W N4–N6 nie podajemy nazw ani parametrów produktów, których pracownia nie używa i nie sprawdziła; dane z kart technicznych producentów tylko ze źródłem.
 
 ---
 
@@ -216,7 +238,8 @@ Sezon na meble ogrodowe zaczyna się w marcu, a Google potrzebuje kilku tygodni 
 | 26.02.2027 | 8 | Altana na wymiar (po przebudowie podstrony wiat) |
 | 05.03.2027 | 9 | Wiata na samochód i drewutnia |
 | 12.03.2027 | 10 | Stoły biesiadne dla gastronomii |
-| 19.03.2027 | 12 | Zabezpieczenie i przygotowanie do sezonu |
+| 19.03.2027 | 12 | Zabezpieczenie i przygotowanie do sezonu (Narzędziownik) |
+| do 15.02.2027 | N1 | Budka lęgowa dla sikory bogatki: zrób to sam (**napisany:** `docs/artykuly/03-budka-legowa-dla-sikory-bogatki-zrob-to-sam.*`, termin do ustalenia, najlepiej przed końcem lutego, kiedy wiesza się budki) |
 
 **Zadania przed startem:** (a) przebudować `/drewniane-wiaty-i-drewutnie/` do 26.02 (bez cennika, z akcentem na indywidualne zamówienie i wycenę), (b) utworzyć `/budki-legowe-i-karmniki/`, (c) dodać brakujące frazy z sekcji 2 na podstronach, (d) ustawić stronę `/poradnik/` i stronę autora.
 
@@ -231,9 +254,9 @@ Strona główna (/)
 ├── /stoly-drewniane/       ← art. 4, 10, (3, 5, 12)
 ├── /obudowy-studni/        ← art. 7, (3, 5)
 ├── /drewniane-wiaty-…/     ← art. 8, 9, (3)
-├── /budki-legowe-i-karmniki/ (nowa) ← art. 11 → /ornitolog/
+├── /budki-legowe-i-karmniki/ (nowa) ← art. 11, N1, N7 → /ornitolog/
 └── /kontakt/               ← art. 5 + przycisk wyceny we wszystkich
-Powiązania między artykułami: 1↔6 · 2↔12 · 4↔10 · 8↔9 · 3 → wszystkie · 5 → wszystkie
+Powiązania między artykułami: 1↔6 · 2↔12 · 4↔10 · 8↔9 · 11↔N1 · 12↔N2 · N3↔N4 · N5↔N6 · 3 → wszystkie · 5 → wszystkie
 ```
 
 Każda podstrona produktowa dostaje sekcję „Z poradnika” z linkami do 2–3 artykułów, żeby linki działały w obie strony.
